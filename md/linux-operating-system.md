@@ -186,10 +186,13 @@ openSUSE Leap, masaüstü PC ve dizüstü bilgisayarda kullanıma tamamen uygund
 
 🔼 [**Başa Dön**](#basa-don)
 
-
 ### Kabuk (Shell)
 
-Kabuk, temelde klavyenizden komutlarınızı alıp bunları işletim sistemine göndererek gerçekleştirilmesini sağlayan bir programdır. Daha önce bir GUI (grafiksel arayüz) kullandıysanız, "Terminal" veya "Konsol" gibi progralları görmüşsünüzdür. Bunlar sizin için bir kabuk başlatan programlardır.
+Kullanıcıların işletim sistemi ile etkileşebileceği iki ana ortam mevcuttur. Bunlardan birisi grafik masaüstü, diğeri de komut satırıdır. Komut satırını sunan ve komutları yorumlayıp çalıştıran kabuk programıdır. En yaygın kullanılan kabuk programı Bash olmakla birlikte ksh, csh, zsh gibi farklı kabuklar da bulunmaktadır.
+
+Sistemde kullanılabilecek tüm kabuklar `/etc/shells` dosyasında tanımlanmaktadır. Sisteme giriş yaparken her kullanıcı için tanımlı bir kabuk çalışır. Kabuk programı kullanıcıya bir komut satırı (prompt da denir) sunar ve komut girmesi için bekler. Bash bu komutu yorumlayıp gerekli programları çalıştırır ve sonlanmalarını bekler. İşlemler bittikten sonra kontrol yeniden kabuğa geçer ve kabuk yeniden komut girişi için bekler. Kabuktan çıkış yapılana kadar bu döngü devam eder.
+
+Kabuk, temelde klavyenizden komutlarınızı alıp bunları işletim sistemine göndererek gerçekleştirilmesini sağlayan bir programdır. Daha önce bir GUI (grafiksel arayüz) kullandıysanız, "Terminal" veya "Konsol" gibi programları görmüşsünüzdür. Bunlar sizin için bir kabuk başlatan programlardır.
 
 Bu belgede kabuk programı `bash` (Bourne Again SHell) kullanacağız, hemen hemen tüm Linux dağıtımları varsayılan olarak `bash` kabuğunu kullanır. `ksh`, `zsh`, `tsch` gibi başka kabuklar da mevcuttur, ancak en çok kullanılan kabuk programı `bash`'dir. `chsh -s [kabuk-adı]` komutu ile kabuğu değiştirebiliriz. (örneğin `chsh -s /usr/bin/bash`)
 
