@@ -9,7 +9,7 @@
 
 
 
-###### Son güncelleme : 06/2026
+###### Son güncelleme : 12/2026
 
 ---
 
@@ -753,13 +753,14 @@ $ less /home/ali/Dökümanlar/metin1
 
 Kabukta, daha önce girdiğiniz komutların bir geçmişi vardır, aslında bu komutlara göz atabilirsiniz. Bu, daha önce kullandığınız bir komutu yeniden yazmadan bulup çalıştırmak istediğinizde oldukça faydalıdır.
 
-* **Komut geçmişinizi görmek:**
+Komut geçmişinizi görmek:
 
 ```bash
 $ history
 ```
 
-* **Önceki komutu tekrar çalıştırmak:** Yukarı ok tuşuna basın.
+> Önceki komutları bulmak için yukarı / aşağı ok tuşları kullanılır.
+
 * **Son komutu tekrar çalıştırmak:**
 
 ```bash
