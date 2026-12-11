@@ -247,11 +247,11 @@ Kabuğun bizim girdiğimiz komutları nasıl algıladığından bahsedecek olurs
 
 <img src="../images/find.webp" width="500" />
 
-Kabuğa girdiğimiz komutlar path yolundaki dizinlerde bulunması gerekir.
+> Kabuğa girdiğimiz komutlar path yolundaki dizinlerde bulunması gerekir.
 
 ---
 
-#### PATH Yolu
+### PATH Yolu
 
 PATH, kabuk (bash, zsh vb.) tarafından çalıştırılabilir dosyaların aranacağı dizinleri tutan ortam değişkenidir. Bir komutu tam yolunu yazmadan çalıştırabilmenizi sağlar.
 
@@ -261,7 +261,7 @@ $ echo $PATH
 /usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/local/games
 ```
 
-Burada gördüğümüz iki nokta işareti ile ayrılmış olan her bir dizin adresi, kabuğun bir aracın çalıştırılabilir dosyasını ararken soldan sağa doğru sırasıyla bakacağı dizinlerin adresidir.
+> Burada gördüğümüz iki nokta işareti ile ayrılmış olan her bir dizin adresi, kabuğun bir aracın çalıştırılabilir dosyasını ararken soldan sağa doğru sırasıyla bakacağı dizinlerin adresidir.
 
 **PATH’e Geçici Dizin Ekleme (oturumluk)**
 
