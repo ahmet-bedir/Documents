@@ -344,7 +344,7 @@ Linux’ta tüm dosya ve dizinler “root” olarak ifade edilen “kök” dizi
 
 <img src="../images/hiyerarsi.webp" />
 
-Gördüğünüz gibi tüm dizinler `/` işareti ile temsil edilen kök dizinin altında bulunuyor.
+> Gördüğünüz gibi tüm dizinler `/` işareti ile temsil edilen kök dizinin altında bulunuyor.
 
 ---
 
@@ -358,8 +358,6 @@ Dizinlerde gezinmek için “change directory” yani “dizini değiştirme” 
 
 **Göreli yol “relative path”:** Bu, dosya sistemindeki bulunduğunuz konumdan itibaren olan yoldur. Eğer `/home/ali/Dökümanlar` konumunda olsaydım ve Dökümanlar içinde vergiler adında bir dizine gitmek isteseydim, `/home/ali/Dökümanlar/vergiler` gibi kök dizinden başlayarak tüm yolu belirtmeme gerek yok, bunun yerine sadece `cd` komutuna `vergiler/` argümanını verip ilgili dizinine gidebilirim.
 
----
-
 İstediğimiz dizine geçmek için `cd` "dizin değiştir" komutuna gitmek istediğimiz dizin adını argüman olarak verilir.
 
 ```bash
@@ -372,7 +370,7 @@ Dizinlerde gezinmek için “change directory” yani “dizini değiştirme” 
 
 Böylece şimdi dizin konumumu `/home/ali/Resimler` olarak değiştirdik.
 
-Şimdi bu dizinden **Linux** adında bir dizin var, şu şekilde odizine gidebilirim:
+Şimdi bu dizinden **Linux** adında bir dizin var, şu şekilde o dizine gidebilirim:
 
 ```bash
 ┌──(ali㉿kali)-[/home/ali/Resimler]
@@ -382,7 +380,7 @@ Böylece şimdi dizin konumumu `/home/ali/Resimler` olarak değiştirdik.
 └─$ 
 ```
 
-Sadece klasörün adını argüman olarak verdik, çünkü zaten `/home/ali/Resimler` konumundaydık.
+> Sadece klasörün adını argüman olarak verdik, çünkü zaten `/home/ali/Resimler` konumundaydık.
 
 ---
 
