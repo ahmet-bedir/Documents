@@ -828,7 +828,7 @@ Bir dizin içindeki dosyaları ve dizinleri yinelemeli olarak kopyalamak için `
 $ cp -r Belgeler /home/ali/Dökümanlar
 ```
 
-Not: Aynı ada sahip bir dosyayı bir dizine kopyalarsanız, kopyaladığınız dosya, var olan dosya üzerine yazılır. Bu, yanlışlıkla üzerine yazılmasını istemediğiniz bir dosyanız varsa iyi değildir. Dosyayı üzerine yazmadan önce size sormak için `-i` (interactive, etkileşimli) işaretini kullanabilirsiniz.
+> Not: Aynı ada sahip bir dosyayı bir dizine kopyalarsanız, kopyaladığınız dosya, var olan dosya üzerine yazılır. Dosyayı üzerine yazmadan önce sizi uyarması için `-i` (interactive, etkileşimli) işaretini kullanabilirsiniz.
 
 Örnek:
 
