@@ -322,7 +322,7 @@ PATH: Komutların arandığı dizinlerin listesi
 ```bash
 $ echo $PATH
 
-/home/ali/Belgeler/bin:/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/local/games
+/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/home/ali/Belgeler/bin
 ```
 
 ---
