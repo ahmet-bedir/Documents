@@ -799,16 +799,16 @@ $ cp <kopyalanacak_dosya> <hedef_konum>
 $ cp metin.txt /home/ali/Dökümanlar/
 ```
 
-Bu komut, `metin.txt` adlı dosyayı `/home/ali/Dökümanlar/` dizinine kopyalar.
+> Bu komut, `metin.txt` adlı dosyayı `/home/ali/Dökümanlar/` dizinine kopyalar.
 
 Çoklu dosya ve dizin kopyalama:
 
 Birden fazla dosya ve dizini kopyalayabilirsiniz ve ayrıca joker karakterleri de kullanabilirsiniz. Joker karakter, arama için daha fazla esneklik kazandıran bir desen tabanlı seçimi temsil eden bir karakterdir. Daha fazla esneklik için her komutta joker karakterleri kullanabilirsiniz.
 
 **Joker karakterler:**
-  - `*`: Tüm tek karakterleri veya herhangi bir dizeyi temsil eder.
-  - `?`: Tek bir karakteri temsil eder.
-  - `[]`: Köşeli parantez içinde yer alan herhangi bir karakteri temsil eder.
+  - **`*`:** Tüm tek karakterleri veya herhangi bir dizeyi temsil eder.
+  - **`?`:** Tek bir karakteri temsil eder.
+  - **`[]`:** Köşeli parantez içinde yer alan herhangi bir karakteri temsil eder.
 
 Örnek:
 
