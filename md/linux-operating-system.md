@@ -816,11 +816,11 @@ Birden fazla dosya ve dizini kopyalayabilirsiniz ve ayrıca joker karakterleri d
 $ cp *.jpg /home/ali/Resimler
 ```
 
-Bu komut, geçerli dizininizdeki tüm `.jpg` uzantılı dosyaları `Resimler` dizinine kopyalar.
+> Bu komut, geçerli dizininizdeki tüm `.jpg` uzantılı dosyaları `Resimler` dizinine kopyalar.
 
-* **Yinelenen dizin kopyalama:**
+**Yinelenen dizin kopyalama:**
 
-Yararlı bir komut, `-r` (recursive, yinelenen) işaretini kullanmaktır. Bu, bir dizin içindeki dosyaları ve dizinleri yinelemeli olarak kopyalar.
+Bir dizin içindeki dosyaları ve dizinleri yinelemeli olarak kopyalamak için `-r` (recursive, yinelenen) işareti kullanılır.
 
 Örnek:
 
