@@ -188,13 +188,11 @@ openSUSE Leap, masaüstü PC ve dizüstü bilgisayarda kullanıma tamamen uygund
 
 ### Kabuk (Shell)
 
-Kullanıcıların işletim sistemi ile etkileşebileceği iki ana ortam mevcuttur. Bunlardan birisi grafik masaüstü, diğeri de komut satırıdır. Komut satırını sunan ve komutları yorumlayıp çalıştıran kabuk programıdır. En yaygın kullanılan kabuk programı Bash olmakla birlikte ksh, csh, zsh gibi farklı kabuklar da bulunmaktadır.
+Kullanıcıların işletim sistemi ile etkileşebileceği iki ana ortam mevcuttur. Bunlardan birisi grafik masaüstü, diğeri de komut satırıdır. Komut satırını sunan ve komutları yorumlayıp çalıştıran kabuk programıdır. En yaygın kullanılan kabuk programı bash (Bourne Again SHell) olmakla birlikte ksh, csh, zsh gibi farklı kabuklar da bulunmaktadır. Kabuk, temelde klavyenizden komutlarınızı alıp bunları işletim sistemine göndererek gerçekleştirilmesini sağlayan bir programdır. 
 
-Sistemde kullanılabilecek tüm kabuklar `/etc/shells` dosyasında tanımlanmaktadır. Sisteme giriş yaparken her kullanıcı için tanımlı bir kabuk çalışır. Kabuk programı kullanıcıya bir komut satırı (prompt da denir) sunar ve komut girmesi için bekler. Bash bu komutu yorumlayıp gerekli programları çalıştırır ve sonlanmalarını bekler. İşlemler bittikten sonra kontrol yeniden kabuğa geçer ve kabuk yeniden komut girişi için bekler. Kabuktan çıkış yapılana kadar bu döngü devam eder.
+Sistemde kullanılabilecek tüm kabuklar `/etc/shells` dosyasında tanımlanmaktadır. Sisteme giriş yaparken her kullanıcı için tanımlı bir kabuk çalışır. `chsh -s [kabuk-adı]` komutu ile kabuğu değiştirebiliriz. (örneğin `chsh -s /usr/bin/bash`)
 
-Kabuk, temelde klavyenizden komutlarınızı alıp bunları işletim sistemine göndererek gerçekleştirilmesini sağlayan bir programdır. Daha önce bir GUI (grafiksel arayüz) kullandıysanız, "Terminal" veya "Konsol" gibi programları görmüşsünüzdür. Bunlar sizin için bir kabuk başlatan programlardır.
-
-Bu belgede kabuk programı `bash` (Bourne Again SHell) kullanacağız, hemen hemen tüm Linux dağıtımları varsayılan olarak `bash` kabuğunu kullanır. `ksh`, `zsh`, `tsch` gibi başka kabuklar da mevcuttur, ancak en çok kullanılan kabuk programı `bash`'dir. `chsh -s [kabuk-adı]` komutu ile kabuğu değiştirebiliriz. (örneğin `chsh -s /usr/bin/bash`)
+Kabuk programı kullanıcıya bir komut satırı (prompt da denir) sunar ve komut girmesi için bekler. Bash bu komutu yorumlayıp gerekli programları çalıştırır ve sonlanmalarını bekler. İşlemler bittikten sonra kontrol yeniden kabuğa geçer ve kabuk yeniden komut girişi için bekler. Kabuktan çıkış yapılana kadar bu döngü devam eder.
 
 Varsayılan kabuk programını öğrenmek için konsola `echo $SHELL` komutunu girmeniz yeterli. Bu komutta yer alan `echo` ifadesi varsayılan kabuğun değerini tutan `SHELL` değişkenini konsola bastırmanızı sağlıyor.
 
@@ -208,11 +206,11 @@ $ echo $SHELL
 
 Temelde bizler kabuğa iki tür komut girebiliyoruz. Bu türler “dahili” ve “harici” olarak gruplanmış olan komutlardır.
 
-#### Dahili Komutlar(Built-ins)
+#### Dahili Komutlar (Built-ins)
 
 Dahili komutlar, kabuk programında yerleşik olan araçları çalıştırmak üzere kullanılan komutlardır. Bash üzerinde yer alan tüm dahili komutları görmek için `compgen -b` komutunu kullanabiliriz.
 
-#### Harici Komutlar(External)
+#### Harici Komutlar (External)
 
 Harici komutlar ise, mevcut sistem üzerinde yüklü bulunan araçları çalıştırmamızı sağlayan komutlardır. Tabii ki bu tür komutlar harici olan araçları temsil eden komutlar olduğu için kullanmakta olduğunuz sisteme göre harici komutlar değişiklik gösterir. Örneğin siz komut satırı üzerinden metinleri düzenleyebilmenizi sağlayacak olan `nano` aracını çalıştırmak üzere kabuğa aracın ismini girdiğinizde eğer araç sistemde yüklü ise açılır. Eğer yüklü değilse komut yok hatası alırsınız. İşte burada girdiğiniz `nano` komutu harici bir komut olarak kabul ediliyor. Çünkü nano aracı `bash` kabuğunun içinde yüklü gelen bir araç değil, `nano` aracı harici olarak sisteme yüklenmiş olan bir metin editörü yazılımıdır.
 
