@@ -231,7 +231,8 @@ Kullandığınız dağıtıma göre promt görünümü değişebilir. Örneğin 
 └─$ 
 ```
 
-Promptun sonundaki $ sembolü Bash, Bourne veya Korn kabuğunu kullanan normal bir kullanıcı içindir, komutu yazarken bu sembol eklenmez.
+Promptun sonundaki $ sembolü Bash, Bourne veya Korn kabuğunu kullanan normal bir kullanıcı içindir (Yetkili kullanıcı sisteme
+giriş yapmış ise #, normal kullanıcı giriş yapmış ise $ görülecektir).
 
 `echo` komutu, kendisine verilen metin argümanlarını ekrana yazdırır. 
 
@@ -271,7 +272,7 @@ Sadece açık terminal oturumu için geçerlidir.
 export PATH="$PATH:/home/ali/Belgeler/bin"
 ```
 
-Terminal kapandığında geçersiz olur.
+> Terminal kapandığında geçersiz olur.
 
 **PATH’e Kalıcı Dizin Ekleme (kullanıcı bazlı)**
 
