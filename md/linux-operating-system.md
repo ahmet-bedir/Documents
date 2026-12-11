@@ -1044,25 +1044,25 @@ Dizine uygulanan özniteliği görmek için `lsattr` komutuna `-d` (directory) p
 lsattr -d /home/kullanici/ozel_dizin
 ```
 
-* **-f** veya **force** seçeneği, `rm` komutuna tüm dosyaları kullanıcıya sormadan silmesini söyler (tabii ki gerekli izinlere sahipseniz).
+**-f** veya **force** seçeneği, `rm` komutuna tüm dosyaları kullanıcıya sormadan silmesini söyler (gerekli izinlere sahipseniz).
 
 ```bash
 $ rm -f dosya
 ```
 
-* Diğer birçok komutta olduğu gibi `-i` işaretini eklemek, dosyaları veya dizinleri gerçekten silmek isteyip istemediğinizi soran bir uyarı görüntüler.
+Diğer birçok komutta olduğu gibi `-i` işaretini eklemek, dosyaları veya dizinleri gerçekten silmek isteyip istemediğinizi soran bir uyarı görüntüler.
 
 ```bash
 $ rm -i dosya
 ```
 
-* Varsayılan olarak `rm` ile bir dizini silemezsiniz. İçerdiği tüm dosyaları ve alt dizinleri silmek için `-r` (recursive, yinelemeli) işaretini eklemeniz gerekir.
+Varsayılan olarak `rm` ile bir dizini silemezsiniz. İçerdiği tüm dosyaları ve alt dizinleri silmek için `-r` (recursive, yinelemeli) işaretini eklemeniz gerekir.
 
 ```bash
 $ rm -r dizin
 ```
 
-* `rmdir` komutuyla boş bir dizini silebilirsiniz.
+`rmdir` komutuyla boş bir dizini silebilirsiniz.
 
 ```bash
 $ rmdir dizin
