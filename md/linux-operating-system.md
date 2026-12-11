@@ -216,7 +216,7 @@ Harici komutlar ise, mevcut sistem üzerinde yüklü bulunan araçları çalış
 
 ---
 
-Genel görünümü (promt) aşağıdaki gibidir.
+Genel görünüm (promt) aşağıdaki gibidir:
 
 ```bash
 kullanıcı_adı@bilgisayar_adı:su_anki_dizin $
@@ -240,6 +240,9 @@ $ echo Linux İşletim Sistemi
 
 Linux İşletim Sistemi
 ```
+
+> Kullanıcının verdiği komutlar ev dizini altındaki `.bash_history` dosyasında tutulur. `history` komutu bu dosyayı görüntüler. Yakın bir zamanda kullandığınız uzunca bir
+> komutu bu şekilde tekrar geri çağırabilirsiniz.
 
 Kabuğun bizim girdiğimiz komutları nasıl algıladığından bahsedecek olursak, örneğin sistem üzerinde dosyaları ve dizinleri bulma işi yapan `find` aracının PATH yolundaki dizinlerde bulunup bulunmadığı kontrol edilir.
 
