@@ -208,7 +208,7 @@ Temelde bizler kabuğa iki tür komut girebiliyoruz. Bu türler “dahili” ve 
 
 #### Dahili Komutlar (Built-ins)
 
-Dahili komutlar, kabuk programında yerleşik olan araçları çalıştırmak üzere kullanılan komutlardır. Bash üzerinde yer alan tüm dahili komutları görmek için `compgen -b` komutunu kullanabiliriz.
+Dahili komutlar, kabuk programında yerleşik olan araçları çalıştırmak üzere kullanılan komutlardır. Bash üzerinde yer alan tüm dahili komutları görmek için `compgen -b` komutunu kullanabilirsiniz.
 
 #### Harici Komutlar (External)
 
