@@ -1643,7 +1643,7 @@ Bu bilgiler ortam değişkenlerinizden geliyor. Tüm ortam değişkenlerini gör
 $ env
 ```
 
-- Bu komut, şu anda ayarladığınız ortam değişkenleri hakkında bir sürü bilgi verir. Bu değişkenler, kabuğun ve diğer işlemlerin kullanabileceği faydalı bilgiler içerir.
+> Bu komut, şu anda ayarladığınız ortam değişkenleri hakkında bilgi verir. Bu değişkenler, kabuğun ve diğer işlemlerin kullanabileceği faydalı bilgiler içerir.
 
 Örneğin:
 
