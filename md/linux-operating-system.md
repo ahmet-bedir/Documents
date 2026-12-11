@@ -396,8 +396,6 @@ Mutlak ve göreli yollarla gezinmek için size yardımcı olacak bazı kısayoll
 
 <img src="../images/parent-sub-directory.jpg" width="300"  />
 
----
-
 Örnekler:
 
 ```bash
