@@ -330,8 +330,7 @@ $ echo $PATH
 
 ### pwd (Print Working Directory / Çalışma Dizini Yazdır)
 
-Linux'ta her şey bir dosyadır, Linux'u derinlemesine öğrendikçe bunu anlayacaksınız, ancak şimdilik sadece bunu aklınızda bulundurun. Her dosya, hiyerarşik bir dizin ağacında organize edilir. Dosya sistemindeki ilk dizin, kök dizin olarak adlandırılır. Kök dizinde, daha fazla klasör ve dosya depolayabileceğiniz birçok klasör ve dosya bulunur.
-Bu dosya ve dizinlerin konumları yollar olarak adlandırılır.
+Linux'ta her şey bir dosyadır. Her dosya, hiyerarşik bir dizin ağacında organize edilir. Dosya sistemindeki ilk dizin, kök dizin (`/`) olarak adlandırılır. Kök dizinde, daha fazla klasör ve dosya depolayabileceğiniz birçok klasör ve dosya bulunur. Bu dosya ve dizinlerin konumları yollar olarak adlandırılır.
 
 Nerede olduğunuzu görmek için `pwd` komutunu kullanabilirsiniz, bu komut "çalışma dizinini yazdır" anlamına gelir ve yalnızca hangi dizinde olduğunuzu gösterir, yolun kök dizinden geldiğini unutmayın.
 
@@ -345,7 +344,7 @@ Linux’ta tüm dosya ve dizinler “root” olarak ifade edilen “kök” dizi
 
 <img src="../images/hiyerarsi.webp" />
 
-Gördüğünüz gibi tüm dizinler / işareti ile temsil edilen kök dizinin altında bulunuyor.
+Gördüğünüz gibi tüm dizinler `/` işareti ile temsil edilen kök dizinin altında bulunuyor.
 
 ---
 
