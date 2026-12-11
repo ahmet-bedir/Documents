@@ -1007,8 +1007,6 @@ Eğer komutu doğrudan dizin ismiyle çalıştırırsanız, öznitelik sadece o 
 sudo chattr +i /home/kullanici/ozel_dizin
 ```
 
-**Bu ne sağlar?**
-
 - Klasörün adı değiştirilemez.
 - Klasör silinemez.
 - Klasörün içine **yeni dosya eklenemez** ve içindeki mevcut **dosyalar silinemez**.
@@ -1023,8 +1021,6 @@ Eğer klasörün içindeki her şeyin (tüm alt dosyalar ve klasörler) aynı ko
 ```bash
 sudo chattr -R +i /home/kullanici/ozel_dizin
 ```
-
-**Bu ne sağlar?**
 
 - Ana klasör kilitlenir.
 - İçindeki tüm mevcut dosyalar ve alt klasörler de tek tek `+i` özniteliğini alır. Artık ne klasör ne de içindeki herhangi bir dosya silinebilir veya içeriği değiştirilebilir.
