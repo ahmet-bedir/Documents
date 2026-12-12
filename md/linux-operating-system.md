@@ -252,7 +252,7 @@ Kabuğun bizim girdiğimiz komutları nasıl algıladığından bahsedecek olurs
 
 ### PATH Yolu
 
-PATH, kabuk (bash, zsh vb.) tarafından çalıştırılabilir dosyaların aranacağı dizinleri tutan ortam değişkenidir. Bir komutu tam yolunu yazmadan çalıştırabilmenizi sağlar.
+PATH, kabuk (bash, zsh vb.) tarafından çalıştırılabilir dosyaların aranacağı dizinleri tutan ortam değişkenidir. Bir komutu **tam yolunu yazmadan** çalıştırabilmenizi sağlar.
 
 ```bash
 $ echo $PATH
