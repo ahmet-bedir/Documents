@@ -242,7 +242,7 @@ Linux İşletim Sistemi
 
 > Kullanıcının verdiği komutlar ev dizini altındaki `.bash_history` dosyasında tutulur. `history` komutu bu dosyayı görüntüler. Yakın bir zamanda kullandığınız uzunca bir komutu bu şekilde tekrar geri çağırabilirsiniz.
 
-Kabuğun bizim girdiğimiz komutları nasıl algıladığından bahsedecek olursak, örneğin sistem üzerinde dosyaları ve dizinleri bulma işi yapan `find` aracının PATH yolundaki dizinlerde bulunup bulunmadığı kontrol edilir.
+Kabuğun bizim girdiğimiz komutları nasıl algıladığından bahsedecek olursak, örneğin sistem üzerinde dosyaları veya dizinleri bulma işi yapan `find` aracı PATH yolundaki dizinlerde bulunup bulunmadığı kontrol edilir.
 
 <img src="../images/find.webp" width="500" />
 
