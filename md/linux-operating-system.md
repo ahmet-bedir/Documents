@@ -254,6 +254,8 @@ Kabuğun bizim girdiğimiz komutları nasıl algıladığından bahsedecek olurs
 
 PATH, kabuk (bash, zsh vb.) tarafından çalıştırılabilir dosyaların aranacağı dizinleri tutan ortam değişkenidir. Bir komutu **tam yolunu yazmadan** çalıştırabilmenizi sağlar.
 
+Bu adresleri öğrenmek için:
+
 ```bash
 $ echo $PATH
 
