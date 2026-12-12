@@ -1,3 +1,5 @@
+
+
 <p align="center">
     <img src="../images/linux-mascot.png" width="470" />
 </p>
@@ -15,7 +17,7 @@
 
 **İçindekiler**
 
-[▸ **Komut Satırı**](#komut)<br />[▸ **Metin İşlemleri**](#metin)<br />▸ [**Gelişmiş Metin İşlemleri**](#metin2)<br />▸ [**Bilgi Alma Komutları**](#bilgi)<br />▸ [**Kullanıcı Yönetimi**](#kullanici)<br />▸ [**İzinler**](#izinler)<br />▸ [**Disk Yönetimi**](#disk)<br />▸ [**İşlem Yönetimi**](#islem)<br />▸ [**Çalışma Seviyeleri (Runlevels)**](#seviye)<br />▸ [**Servis Yönetimi**](#servis)<br />▸ [**Zamanlanmış Görevler**](#zaman)
+▸ [**Komut Satırı**](#komut)<br />▸ [**Metin İşlemleri**](#metin)<br />▸ [**Gelişmiş Metin İşlemleri**](#metin2)<br />▸ [**Bilgi Alma Komutları**](#bilgi)<br />▸ [**Kullanıcı Yönetimi**](#kullanici)<br />▸ [**İzinler**](#izinler)<br />▸ [**Disk Yönetimi**](#disk)<br />▸ [**İşlem Yönetimi**](#islem)<br />▸ [**Çalışma Seviyeleri (Runlevels)**](#seviye)<br />▸ [**Servis Yönetimi**](#servis)<br />▸ [**Zamanlanmış Görevler**](#zaman)
 
 ---
 
