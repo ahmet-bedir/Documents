@@ -310,15 +310,15 @@ PATH="$PATH:/home/ali/Belgeler/bin"
 
 **Özet:**
 
-PATH: Komutların arandığı dizinlerin listesi
+- PATH: Komutların arandığı dizinlerin listesi
 
-`export PATH=$PATH: ...` güncelleme,
+- `export PATH=$PATH: ...` güncelleme,
 
-`~/.bashrc`: Kullanıcıya özel,
+- `~/.bashrc`: Kullanıcıya özel,
 
-`/etc/profile` veya `/etc/bash.bashrc` : Sistem geneli için.
+- `/etc/profile` veya `/etc/bash.bashrc` : Sistem geneli için.
 
-**Eklenen dizini kontrol etmek için:**
+Eklenen dizini kontrol etmek için:
 
 ```bash
 $ echo $PATH
