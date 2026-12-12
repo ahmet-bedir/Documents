@@ -264,7 +264,22 @@ $ echo $PATH
 
 > Burada gördüğümüz iki nokta işareti ile ayrılmış olan her bir dizin adresi, kabuğun bir aracın çalıştırılabilir dosyasını ararken soldan sağa doğru sırasıyla bakacağı dizinlerin adresidir.
 
-**PATH’e Geçici Dizin Ekleme (oturumluk)**
+Bash kabuğu konfigürasyonlar için temelde iki tür dosyayı okuyor. Bunlar; sistem genelinde **tüm kullanıcılar için geçerli olan** ve **spesifik kullanıcıya özel olan** iki farklı türdeki konfigürasyon dosyalarıdır.
+
+##### Sistem Geneli İçin Yapılandırma
+
+- /etc/profile
+- /etc/bashrc
+- /etc/bash.bashrc
+
+##### Kullanıcı Bazlı Yapılandırma
+
+- ~/.bash_profile
+- ~/.bashrc
+- ~/.bash_login
+- ~/.profile
+
+##### **PATH’e Geçici Dizin Ekleme (oturumluk)**
 
 Sadece açık terminal oturumu için geçerlidir.
 
@@ -274,7 +289,7 @@ export PATH="$PATH:/home/ali/Belgeler/bin"
 
 > Terminal kapandığında geçersiz olur.
 
-**PATH’e Kalıcı Dizin Ekleme (kullanıcı bazlı)**
+##### **PATH’e Kalıcı Dizin Ekleme (kullanıcı bazlı)**
 
 Kullanıcının her oturumunda geçerli olur.
 
@@ -294,7 +309,7 @@ Ardından:
 source ~/.bashrc
 ```
 
-**Sistem Geneli PATH Ekleme (tüm kullanıcılar)**
+##### **Sistem Geneli PATH Ekleme (tüm kullanıcılar)**
 
 Tüm kullanıcılar için geçerli olur.
 
@@ -308,7 +323,7 @@ Ekleme örneği:
 PATH="$PATH:/home/ali/Belgeler/bin"
 ```
 
-**Özet:**
+##### **Özet:**
 
 - PATH: Komutların arandığı dizinlerin listesi
 
