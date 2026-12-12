@@ -1072,7 +1072,7 @@ $ rmdir dizin
 
 ### find
 
-Sistemde dosya veya dizin aramak için`find` komutunu kullanabilirsiniz.
+Sistemde dosya veya dizin aramak için `find` komutunu kullanabilirsiniz.
 
 **Temel Kullanım**
 
