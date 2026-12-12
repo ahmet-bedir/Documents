@@ -203,8 +203,6 @@ $ echo $SHELL
 /usr/bin/bash
 ```
 
----
-
 Temelde bizler kabuğa iki tür komut girebiliyoruz. Bu türler “dahili” ve “harici” olarak gruplanmış olan komutlardır.
 
 #### Dahili Komutlar (Built-ins)
@@ -215,8 +213,6 @@ Dahili komutlar, kabuk programında yerleşik olan araçları çalıştırmak ü
 
 Harici komutlar ise, mevcut sistem üzerinde yüklü bulunan araçları çalıştırmamızı sağlayan komutlardır. Tabii ki bu tür komutlar harici olan araçları temsil eden komutlar olduğu için kullanmakta olduğunuz sisteme göre harici komutlar değişiklik gösterir. Örneğin siz komut satırı üzerinden metinleri düzenleyebilmenizi sağlayacak olan `nano` aracını çalıştırmak üzere kabuğa aracın ismini girdiğinizde eğer araç sistemde yüklü ise açılır. Eğer yüklü değilse komut yok hatası alırsınız. İşte burada girdiğiniz `nano` komutu harici bir komut olarak kabul ediliyor. Çünkü nano aracı `bash` kabuğunun içinde yüklü gelen bir araç değil, `nano` aracı harici olarak sisteme yüklenmiş olan bir metin editörü yazılımıdır.
 
----
-
 Genel görünüm (promt) aşağıdaki gibidir:
 
 ```bash
@@ -225,15 +221,16 @@ kullanıcı_adı@bilgisayar_adı:su_anki_dizin $
 ali@pc:/home/ali/İndirilenler $
 ```
 
-Kullandığınız dağıtıma göre promt görünümü değişebilir. Örneğin Kali Linux dağıtımında promt görünümü aşağıdaki gibidir: 
+> Kullandığınız dağıtıma göre promt görünümü değişebilir.
+
+Kali Linux dağıtımında promt görünümü aşağıdaki gibidir: 
 
 ```bash
 ┌──(ali㉿kali)-[/home/ali/İndirilenler]
 └─$ 
 ```
 
-Promptun sonundaki $ sembolü Bash, Bourne veya Korn kabuğunu kullanan normal bir kullanıcı içindir (Yetkili kullanıcı sisteme
-giriş yapmış ise #, normal kullanıcı giriş yapmış ise $ görülecektir).
+> Promptun sonundaki $ sembolü kabuğu kullanan normal bir kullanıcı içindir, yetkili kullanıcıda ise # görülecektir.
 
 `echo` komutu, kendisine verilen metin argümanlarını ekrana yazdırır. 
 
