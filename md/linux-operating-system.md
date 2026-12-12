@@ -325,7 +325,7 @@ PATH="$PATH:/home/ali/Belgeler/bin"
 
 ##### **Özet:**
 
-- PATH: Komutların arandığı dizinlerin listesi
+- PATH : Komutların arandığı dizinlerin listesi
 
 - `export PATH=$PATH: ...` : PATH'i güncelleme,
 
