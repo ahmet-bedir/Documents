@@ -1,7 +1,6 @@
 <p align="center">
-    <img src="../images/linux+postgresql.png" width="600" />
+    <img src="../images/linux+postgresql.png" width="550" />
 <p/>
-
 
 
 
