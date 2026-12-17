@@ -1,10 +1,10 @@
 <p align="center">
-	<img src="../images/network-technology.png" width="450" />
+	<img src="../images/network-technology.png" width="400" />
 <p/>
 
 
 
-<h1 style="font-size: 2.1rem">🖧 Linux Ağ Yönetimi (Network Management)</h1>
+<h1 style="font-size: 2.1rem">Linux Ağ Yönetimi (Network Management)</h1>
 
 
 
