@@ -20,7 +20,7 @@ Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapıla
 
 **İçindekiler**
 
-» [**ip komutu**](#ip)<br />» [**ping komutu**](#ping)<br />» [**ip sabitleme**](#static-ip)<br />» [**ssh komutu**](#ssh)<br />» [**wget komutu**](#wget)<br />» [**DNS**](#dns)<br />
+• [**ip komutu**](#ip)<br/>• [**ping komutu**](#ping)<br />• [**ip sabitleme**](#static-ip)<br />• [**ssh komutu**](#ssh)<br />» [**wget komutu**](#wget)<br />» [**DNS**](#dns)<br />
 
 ---
 
