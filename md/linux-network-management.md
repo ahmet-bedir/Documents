@@ -12,15 +12,15 @@
 
 ---
 
-Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
-
----
-
 <a id="basa-don"></a>
 
 **İçindekiler**
 
-• [**ip komutu**](#ip)<br/>• [**ping komutu**](#ping)<br />• [**ip sabitleme**](#static-ip)<br />• [**ssh komutu**](#ssh)<br />» [**wget komutu**](#wget)<br />» [**DNS**](#dns)<br />
+• [**ip komutu**](#ip)<br/>• [**ping komutu**](#ping)<br/>• [**ip sabitleme**](#static-ip)<br/>• [**ssh komutu**](#ssh)<br/>• [**wget komutu**](#wget)<br/>• [**DNS**](#dns)<br/>• 
+
+---
+
+Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
 
 ---
 
