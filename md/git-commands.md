@@ -2068,10 +2068,10 @@ $ git show
 
 ### Dosya Takibi
 
-- Bir dosyanın sadece **belirli satırlarını** commit'lemek istersin
-- Bir dosyayı Git'in izlemesinden **tamamen çıkarmak** istersin
-- Bir dosyayı **taşımak veya yeniden adlandırmak** istersin
-- Belirli dosya türlerini **asla izlememek** istersin
+- Bir dosyanın sadece **belirli satırlarını** commit'lemek
+- Bir dosyayı Git'in izlemesinden **tamamen çıkarmak**
+- Bir dosyayı **taşımak veya yeniden adlandırmak**
+- Belirli dosya türlerini **asla izlememek** için 
 
 ------
 
@@ -2109,15 +2109,11 @@ $ git add -A
 # Silme, ekleme, düzenleme — hepsi
 ```
 
-Modern Git versiyonlarında (2.x+) `git add .` da silinmeleri ekler. Ama alışkanlık olarak `-A` daha güvenlidir.
+> Modern Git versiyonlarında (2.x+) `git add .` da silinmeleri ekler.
 
 ### Interactive Mode: `git add -i`
 
 Git'in interaktif staging modu, bir menü sunar:
-
-bash
-
-Kopyala
 
 ```bash
 $ git add -i
@@ -2139,15 +2135,11 @@ Seçenekler:
 - **patch (5):** Satır satır seçim yap
 - **diff (6):** Staging'deki farkları göster
 
-### Patch Mode: `git add -p` — Cerrah Gibi Commit'le
+### Patch Mode: `git add -p`
 
-Bu, Git'in en güçlü ve en az bilinen özelliklerinden biri. Bir dosyadaki değişiklikleri **parça parça (hunk)** seçerek staging'e alabilirsin.
+Bir dosyadaki değişiklikleri **parça parça (hunk)** seçerek staging'e alabilirsin.
 
 Örnek senaryo: `app.js`'de hem bir bug fix yaptın hem yeni bir özellik ekledin. Bunları ayrı commit'lemek istiyorsun.
-
-bash
-
-Kopyala
 
 ```bash
 $ cat app.js
@@ -2167,10 +2159,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 ```
-
-bash
-
-Kopyala
 
 ```bash
 $ git add -p app.js
@@ -2196,11 +2184,7 @@ diff --git a/app.js b/app.js
 (1/1) Stage this hunk [y,n,q,a,d,s,e,?]?
 ```
 
-Burada Git sana bir "hunk" (değişiklik parçası) gösteriyor ve seçenekler sunuyor:
-
-text
-
-Kopyala
+> Git sana bir "hunk" (değişiklik parçası) gösteriyor ve seçenekler sunuyor:
 
 ```text
 y = yes, bu hunk'ı staging'e al
@@ -2213,11 +2197,7 @@ e = edit, hunk'ı elle düzenle
 ? = yardım
 ```
 
-**`s` (split)** ile hunk'ı bölersek:
-
-bash
-
-Kopyala
+**`s` (split)** ile hunk'ı bölme:
 
 ```bash
 (1/1) Stage this hunk [y,n,q,a,d,s,e,?]? s
@@ -2247,10 +2227,6 @@ Split into 2 hunks.
 
 Şimdi:
 
-bash
-
-Kopyala
-
 ```bash
 $ git commit -m "fix: Kullanıcı profili null check eklendi"
 
@@ -2260,9 +2236,7 @@ $ git add -p app.js
 $ git commit -m "feat: Dark mode toggle eklendi"
 ```
 
-İki temiz, ayrı commit. Profesyonel!
-
-> 💡 **İpucu:** `git add -p` alışkanlığını erken edin. Başta yavaş hissedebilir ama bir süre sonra doğal gelir. Commit'lerin temiz ve anlamlı olması, code review'da büyük fark yaratır. Ekip arkadaşların sana teşekkür edecek.
+> 💡 İki temiz, ayrı commit!
 
 ------
 
