@@ -2052,11 +2052,11 @@ $ git show
 #### Özet
 
 - `git init` ile boş bir repository oluşturursun — `.git` dizini eklenir, dosyalara dokunulmaz
-- `git status` ile projenin durumunu kontrol edersin — bu en sık kullanacağın komut
+- `git status` ile projenin durumunu kontrol edersin
 - `git add` ile değişiklikleri staging area'ya alırsın — commit'e hazırlarsın
 - `git commit -m "mesaj"` ile staging'dekileri kalıcı olarak kaydedersin — projenin fotoğrafını çekersin
 - `git log` ile commit geçmişini incelersin — `--oneline` ve `--graph` en faydalı bayraklar
-- `.gitignore` ile izlenmemesi gereken dosyaları belirlersin — `node_modules`, `.env`, IDE dosyaları
+- `.gitignore` ile izlenmemesi gereken dosyaları belirlersin — `node_modules`, `.env`, IDE dosyaları vb.
 
 ---
 
@@ -2067,6 +2067,8 @@ $ git show
 [**⬆ Başa Dön**](#basa-don)
 
 ### Dosya Takibi
+
+Üzerinde çalışılan dosyanın:
 
 - Bir dosyanın sadece **belirli satırlarını** commit'lemek
 - Bir dosyayı Git'in izlemesinden **tamamen çıkarmak**
