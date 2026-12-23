@@ -2271,10 +2271,6 @@ $ git commit -m "gereksiz.txt silindi"
 
 Bir dosyayı Git'in izlemesinden çıkarmak ama diskten **silmemek** için:
 
-bash
-
-Kopyala
-
 ```bash
 # Yanlışlıkla .env dosyasını commit'lemişsin
 # Git'in izlemesinden çıkar ama dosya kalsın
