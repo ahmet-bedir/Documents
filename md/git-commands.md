@@ -2070,10 +2070,10 @@ $ git show
 
 Üzerinde çalışılan dosyanın:
 
-- Bir dosyanın sadece **belirli satırlarını** commit'lemek
-- Bir dosyayı Git'in izlemesinden **tamamen çıkarmak**
-- Bir dosyayı **taşımak veya yeniden adlandırmak**
-- Belirli dosya türlerini **asla izlememek** için 
+- Sadece **belirli satırlarını** commit'lemek
+- Git'in izlemesinden **tamamen çıkarmak**
+- Taşımak veya yeniden adlandırmak
+- Belirli dosya türlerini **asla izlememek**
 
 ------
 
@@ -2103,15 +2103,15 @@ my-project/
 $ cd src/
 $ git add .
 # Sadece src/ altındaki değişiklikleri ekler
-# README.md'nin silinmesi eklenmemiş olabilir (eski Git versiyonlarında)
+# README.md'nin silinmesi eklenmemiş olabilir (eski git versiyonlarında)
 
 # Herhangi bir yerden:
 $ git add -A
 # Tüm repo genelindeki tüm değişiklikleri ekler
-# Silme, ekleme, düzenleme — hepsi
+# Silme, ekleme, düzenleme
 ```
 
-> Modern Git versiyonlarında (2.x+) `git add .` da silinmeleri ekler.
+> Modern Git versiyonlarında (2.x+) `git add .` 'da silinmeleri ekler.
 
 ### Interactive Mode: `git add -i`
 
