@@ -2242,15 +2242,11 @@ $ git commit -m "feat: Dark mode toggle eklendi"
 
 ------
 
-## git rm — Dosya Silme
+## Dosya Silme | `git rm`
 
 Git'ten bir dosyayı silmenin birden fazla yolu var ve aralarındaki farkı bilmek önemli.
 
 ### Normal Silme vs Git ile Silme
-
-bash
-
-Kopyala
 
 ```bash
 # Yol 1: Önce dosyayı sil, sonra Git'e bildir
@@ -2273,7 +2269,7 @@ $ git commit -m "gereksiz.txt silindi"
 
 ### `--cached`: Dosyayı Git'ten Çıkar Ama Diskten Silme
 
-Bazen bir dosyayı Git'in izlemesinden çıkarmak ama diskten **silmemek** istersin:
+Bir dosyayı Git'in izlemesinden çıkarmak ama diskten **silmemek** için:
 
 bash
 
