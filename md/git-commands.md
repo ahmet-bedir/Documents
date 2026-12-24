@@ -8,7 +8,7 @@
 
 
 
-###### Son güncelleme: 11/2026
+###### Son güncelleme: 12/2026
 
 ---
 
@@ -109,10 +109,10 @@ Tek bir sunucu ile herkes bu sunucuya bağlanıyor. Değişiklikleri sunucuya g�
          └─────────┘    └─────────┘    └─────────┘
 ```
 
-> - Sunucu = tek gerçek kaynak (single source of truth)
-> - Geliştiricilerde sadece dosyaların son hali var
-> - Geçmişe bakmak, branch açmak için → sunucuya bağlanma gerek
-> - Sunucu çökerse tüm geçmiş kaybolabilir
+- Sunucu = tek gerçek kaynak (single source of truth)
+- Geliştiricilerde sadece dosyaların son hali var
+- Geçmişe bakmak, branch açmak için → sunucuya bağlanma gerek
+- Sunucu çökerse tüm geçmiş kaybolabilir
 
 **Dağıtık (Distributed) Model — Git Tarzı**
 
@@ -134,10 +134,10 @@ Tek bir sunucu ile herkes bu sunucuya bağlanıyor. Değişiklikleri sunucuya g�
                     └─────────────────────┘
 ```
 
-> - Her geliştirici, projenin **tam kopyasına** sahip
-> - İnternetsiz çalışabilirsin: commit at, branch aç, geçmişe bak
-> - GitHub/GitLab var ama "merkez" değil — sadece kolaylık sağlayan bir paylaşım noktası
-> - Sunucu çökerse? Yedekten geri alınabilir
+- Her geliştirici, projenin **tam kopyasına** sahip
+- İnternetsiz çalışabilirsin: commit at, branch aç, geçmişe bak
+- GitHub/GitLab var ama "merkez" değil — sadece kolaylık sağlayan bir paylaşım noktası
+- Sunucu çökerse? Yedekten geri alınabilir
 
 **Fark Tablosu**
 
@@ -160,7 +160,9 @@ Tek bir sunucu ile herkes bu sunucuya bağlanıyor. Değişiklikleri sunucuya g�
 
 Git, yazılım geliştirme süreçlerinde kod değişikliklerini zaman içinde kaydetmek ve takip etmek için kullanılan **dağıtık bir versiyon kontrol sistemidir**. Aynı proje üzerinde çalışan birden fazla yazılımcının kodları birbirine karıştırmadan, eş zamanlı ve düzenli bir şekilde geliştirmesini sağlar. Hatalı güncellemelerde projenin eski sürümlerine kolayca geri dönülmesine imkan tanıyarak **veri kaybını önler**. Git, her commit'te projenin tamamının **anlık görüntüsünü (snapshot)** saklar.
 
-> Git **snapshot** (anlık görüntü) tabanlıdır, diff (fark) tabanlı değil — bu onu hızlı ve güvenilir yapar. Her görüntü = bir **commit**. Her commit, projenin o andaki tam fotoğrafı. Ve git bu fotoğrafları verimli bir şekilde saklıyor — her seferinde tüm dosyaları kopyalamak yerine, sadece **değişenleri** kaydediyor.
+- Git **snapshot** (anlık görüntü) tabanlıdır, diff (fark) tabanlı değil — bu onu hızlı ve güvenilir yapar
+- Her görüntü = bir **commit**. Her commit, projenin o andaki tam fotoğrafı ve git bu fotoğrafları verimli bir şekilde saklıyor
+- Her seferinde tüm dosyaları kopyalamak yerine, sadece **değişenleri** kaydediyor.
 
 **Git ile GitHub aynı değildir.**
 
@@ -266,9 +268,9 @@ $ git bisect good v1.0    # v1.0'da çalışıyordu
           └─────────────┘   └────────────┘  └─────────────┘
 ```
 
-> - **GUI Araçları:** Komut satırına alternatif olarak grafik arayüzler var.
-> - **Hosting:** Kodunu bulutta tutmak, paylaşmak, işbirliği yapmak için.
-> - **CI/CD:** Kodun her push'ta otomatik test edilmesi, derlenmesi, deploy edilmesi.
+> - **GUI Araçları:** Komut satırına alternatif olarak grafik arayüzler var
+> - **Hosting:** Kodunu bulutta tutmak, paylaşmak, işbirliği yapmak için
+> - **CI/CD:** Kodun her push'ta otomatik test edilmesi, derlenmesi, deploy edilmesi
 
 ---
 
@@ -713,20 +715,20 @@ abc1234 Notlar dosyası eklendi
 
 Olabilir — bazı VCS'ler öyle çalışıyor (Mercurial gibi). Ama staging area büyük bir esneklik sağlıyor:
 
-1. **Seçici commit:** 5 dosya değişti ama sadece 3'ünü commit'lemek istiyorsun
+1. **Seçici commit:** 5 dosya değişti ama sadece 3'ünü commit'lemek istiyorsan
 2. **Parça parça commit:** Aynı dosyanın bazı satırlarını commit'le, diğerlerini atla (`git add -p`)
 3. **Review:** Commit'lemeden önce ne göndereceğini kontrol et
 
 #### "Untracked dosyalar neden var? Git neden her şeyi otomatik izlemiyor?"
 
-Çünkü izlemek istemediğin dosyalar var:
+İzlemek istemediğin dosyalar olabilir:
 
 - `node_modules/` — binlerce bağımlılık dosyası
 - `.env` — API anahtarları, şifreler
 - `*.log` — log dosyaları
 - Build çıktıları, geçici dosyalar...
 
-Git'in varsayılan olarak hiçbir şeyi izlememesi, **senin seçmeni** sağlar. Ve `.gitignore` ile "bunları asla izleme" diyebilirsin.
+Git'in varsayılan olarak hiçbir şeyi izlememesi, **senin seçmeni** sağlar. Ve `.gitignore` ile bunları belirleyebilirsin.
 
 #### "Commit'ler gerçekten silinmez mi?"
 
@@ -734,12 +736,12 @@ Pratik olarak evet — çok zor silinir. `git reset --hard` yaptığında bile c
 
 ### Özet
 
-> - **Repository**, `.git` dizini içeren bir proje klasörüdür — tüm versiyon geçmişi burada saklanır
-> - Git **üç alan** kullanır: Working Directory (düzenleme), Staging Area (hazırlık), Repository (kalıcı kayıt)
-> - **Commit**, projenin belirli bir andaki tam fotoğrafıdır (snapshot) — benzersiz SHA-1 hash ile tanımlanır
-> - **HEAD**, "şu an neredesin?" sorusunun cevabıdır — genelde aktif branch'i gösterir
-> - `.git/objects` tüm veriyi, `.git/refs` tüm referansları, `.git/HEAD` mevcut konumu saklar
-> - Dosyalar **Untracked → Staged → Unmodified → Modified → Staged** döngüsünde yaşar
+- **Repository**, `.git` dizini içeren bir proje klasörüdür — tüm versiyon geçmişi burada saklanır
+- Git **üç alan** kullanır: Working Directory (düzenleme), Staging Area (hazırlık), Repository (kalıcı kayıt)
+- **Commit**, projenin belirli bir andaki tam fotoğrafıdır (snapshot) — benzersiz SHA-1 hash ile tanımlanır
+- **HEAD**, "şu an neredesin?" sorusunun cevabıdır — genelde aktif branch'i gösterir
+- `.git/objects` tüm veriyi, `.git/refs` tüm referansları, `.git/HEAD` mevcut konumu saklar
+- Dosyalar **Untracked → Staged → Unmodified → Modified → Staged** döngüsünde yaşar
 
 ---
 
@@ -1356,7 +1358,7 @@ $ git config core.autocrlf true
 
 ------
 
-#### Özet
+### Özet
 
 - Git'i **Windows** (Git for Windows), **macOS** (Homebrew), **Linux** (apt/dnf/pacman) ile kurabilirsin
 - `git config --global` ile **isim**, **e-posta** ve **editör** ayarlayabilirsiniz 
@@ -1812,9 +1814,9 @@ $ git log --oneline --graph --all --decorate
 
 ------
 
-#### Adım 7: Pratik Workflow — Gerçek Bir Senaryo
+#### Adım 7: Çalışma Akışı
 
-Şimdi öğrendiklerimizi birleştirerek gerçek bir çalışma akışı yapalım. Bir web projesi geliştiriyormuş gibi davranacağız:
+Örnek bi web projesi geliştirme adımları:
 
 ```bash
 # === PROJE BAŞLANGICI ===
@@ -1836,7 +1838,7 @@ $ cat > index.html << 'EOF'
 </head>
 <body>
     <header>
-        <h1>Tolgahan Kaya</h1>
+        <h1>Ali Barış</h1>
         <p>Full Stack Developer</p>
     </header>
     <script src="js/main.js"></script>
@@ -1957,7 +1959,7 @@ $ git log --stat --oneline
 
 #### Adım 8: İzlenmeyen Dosyalar | `.gitignore`
 
-Her proje dosyasını Git'e koymak istemezsin. Bazı dosyalar izlenmemeli:
+İzlemek istemediğin proje dosyaları `.gitignore` dosyasında belirtilir.
 
 ```bash
 # .gitignore dosyası oluştur
@@ -2049,7 +2051,7 @@ $ git show
 
 ------
 
-#### Özet
+### Özet
 
 - `git init` ile boş bir repository oluşturursun — `.git` dizini eklenir, dosyalara dokunulmaz
 - `git status` ile projenin durumunu kontrol edersin
@@ -2284,13 +2286,9 @@ $ git add .gitignore
 $ git commit -m "chore: .env dosyası izlemeden çıkarıldı"
 ```
 
-Bu, **en sık kullanılan** `git rm` kullanımı. Yanlışlıkla izlemeye alınan dosyaları çıkarmak için.
+> Bu, **en sık kullanılan** `git rm` kullanımı. Yanlışlıkla izlemeye alınan dosyaları çıkarmak için.
 
 ### Klasör Silme
-
-bash
-
-Kopyala
 
 ```bash
 # Bir klasörü ve içindekileri sil
@@ -2303,17 +2301,13 @@ $ git commit -m "chore: Log klasörü kaldırıldı"
 
 `-r` = recursive (alt klasörlerle birlikte).
 
-> ⚠️ **Dikkat:** `git rm` ile silinen dosyalar commit geçmişinde hâlâ var. Eğer hassas veri (API key, şifre) commit'lediysen, `git rm --cached` yeterli değil — geçmişte hâlâ gözükür. Bunu temizlemek için `git filter-branch` veya `BFG Repo Cleaner` gibi araçlar gerekir (ileri bölümlerde).
+> ⚠️ **Dikkat:** `git rm` ile silinen dosyalar commit geçmişinde hâlâ var. Eğer hassas veri (API key, şifre) commit'lediysen, `git rm --cached` yeterli değil — geçmişte hâlâ gözükür. Bunu temizlemek için `git filter-branch` veya `BFG Repo Cleaner` gibi araçlar kullanılır.
 
 ------
 
-## git mv — Dosya Taşıma ve Yeniden Adlandırma
+## Dosya Taşıma ve Yeniden Adlandırma | `git mv`
 
-Git'te dosya taşımak veya yeniden adlandırmak için `git mv` kullanırız:
-
-bash
-
-Kopyala
+Git'te dosya taşımak veya yeniden adlandırmak için `git mv` kullanılır:
 
 ```bash
 # Dosyayı yeniden adlandır
@@ -2327,10 +2321,6 @@ Changes to be committed:
 
 Bu aslında üç komutun kısayolu:
 
-bash
-
-Kopyala
-
 ```bash
 # git mv'nin yaptığı şey:
 $ mv eski_isim.txt yeni_isim.txt    # 1. Dosyayı taşı
@@ -2339,10 +2329,6 @@ $ git add yeni_isim.txt             # 3. Yeni ismi ekle
 ```
 
 ### Klasöre Taşıma
-
-bash
-
-Kopyala
 
 ```bash
 # Dosyayı başka bir klasöre taşı
@@ -2354,10 +2340,6 @@ Changes to be committed:
 ```
 
 ### Klasörü Yeniden Adlandırma
-
-bash
-
-Kopyala
 
 ```bash
 $ git mv css styles
