@@ -2349,13 +2349,13 @@ Changes to be committed:
         renamed:    css/style.css -> styles/style.css
 ```
 
-> 💡 **İpucu:** Git aslında dosya taşımalarını **izlemez** — silme + ekleme olarak görür. Ama Git yeterince akıllıdır: dosya içeriği aynı veya çok benzer ise, "renamed" olarak algılar. `git log --follow dosya.txt` ile taşınma öncesindeki geçmişi de görebilirsin.
+> 💡 **İpucu:** Git aslında dosya taşımalarını **izlemez** — silme + ekleme olarak görür. Dosya içeriği aynı veya çok benzer ise, "renamed" olarak algılar. `git log --follow dosya.txt` ile taşınma öncesindeki geçmişi de görebilirsin.
 
 ------
 
-## .gitignore — Neyi İzlememeliyiz?
+## Neyi İzlememeliyiz? | `.gitignore`
 
-`.gitignore`, Git'e "bu dosyaları görmezden gel" diyen bir yapılandırma dosyasıdır.
+Git'e "bu dosyaları görmezden gel" diyen bir yapılandırma dosyasıdır.
 
 ### Neden Önemli?
 
@@ -2368,10 +2368,6 @@ Her projede izlenmemesi gereken dosyalar vardır:
 - **İşletim sistemi dosyaları** (`.DS_Store`, `Thumbs.db`) — gereksiz
 
 ### Pattern Sözdizimi
-
-gitignore
-
-Kopyala
 
 ```gitignore
 # Yorum satırı
@@ -2415,13 +2411,9 @@ docs/**/*.pdf
 # docs/ ve tüm alt dizinlerindeki PDF'leri yoksay
 ```
 
-### Pratik .gitignore Örnekleri
+### `.gitignore` Örnekleri
 
 **Node.js Projesi:**
-
-gitignore
-
-Kopyala
 
 ```gitignore
 # Dependencies
@@ -2458,10 +2450,6 @@ coverage/
 
 **Python Projesi:**
 
-gitignore
-
-Kopyala
-
 ```gitignore
 # Byte-compiled
 __pycache__/
@@ -2492,10 +2480,6 @@ build/
 
 **Java Projesi:**
 
-gitignore
-
-Kopyala
-
 ```gitignore
 # Compiled
 *.class
@@ -2518,13 +2502,9 @@ out/
 *.log
 ```
 
-### Global .gitignore
+### Global `.gitignore`
 
 Tüm projelerinde geçerli olacak bir global `.gitignore` tanımlayabilirsin:
-
-bash
-
-Kopyala
 
 ```bash
 # Global gitignore dosyası oluştur
