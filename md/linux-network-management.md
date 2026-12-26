@@ -109,6 +109,10 @@ sudo ethtool -s eth0 speed 1000 duplex full autoneg off
 
 ---
 
+## Ağ Yapılandırması
+
+Linux sistemlerde ağ yapılandırması ve yönlendirme yönetimi `iproute2` paketindeki `ip` komutu ile yapılır.
+
 <a id="ip"></a>
 
 ## ip komutu
