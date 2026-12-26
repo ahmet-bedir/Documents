@@ -22,8 +22,6 @@
 
 Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
 
-y
-
 ## Adresleme
 Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 / IPv6 adresi)** ve **Katman 4 (TCP / UDP portu)** üzerinden gerçekleşir.
 
