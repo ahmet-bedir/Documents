@@ -22,6 +22,93 @@
 
 Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
 
+# Linux Ağ Yönetimi
+
+## Adresleme
+Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 / IPv6 adresi)** ve **Katman 4 (TCP / UDP portu)** üzerinden gerçekleşir.
+
+- **MAC Adresi:** Ağ arayüz kartına (NIC) özgü 48 bitlik fiziksel adrestir (örneğin `00:1a:2b:3c:4d:5e`). Aynı yayın etki alanında (LAN) cihazlar arası çerçeve iletimi için kullanılır; ARP (Address Resolution Protocol) ile IP adresleriyle eşleştirilir.
+- **IPv4 Adresi:** 32 bitlik adreslerdir; dört oktet halinde ondalık yazılır (örneğin `192.168.1.10`) ve **CIDR** / **Alt Ağ Maskesi** (örneğin `/24` veya `255.255.255.0`) ile ağ ve ana bilgisayar (host) kısımlarına ayrılır.
+- **IPv6 Adresi:** 128 bitlik adreslerdir; sekiz adet 16 bitlik onaltılık (hex) bloktan oluşur (örneğin `2001:db8::1`).
+- **Varsayılan Ağ Geçidi (Default Gateway):** Yerel alt ağ dışındaki (örneğin internetteki) ağlara giden paketlerin yönlendirildiği yönlendirici (router) IP adresidir.
+
+---
+
+## Özel IP’ler
+**RFC 1918** standardına göre genel internette yönlendirilmeyen (non-routable), yerel ağlarda kullanılan özel IPv4 blokları şunlardır:
+
+| CIDR Blok        | IP Aralığı                        | Tipik Kullanım Alanı                                       |
+| :--------------- | :-------------------------------- | :--------------------------------------------------------- |
+| `10.0.0.0/8`     | `10.0.0.0` – `10.255.255.255`     | Büyük kurumsal ağlar, bulut altyapıları ve veri merkezleri |
+| `172.16.0.0/12`  | `172.16.0.0` – `172.31.255.255`   | Kurumsal ağlar, sanallaştırma ve konteyner ağları          |
+| `192.168.0.0/16` | `192.168.0.0` – `192.168.255.255` | Ev, küçük ofis ve yerel ağlar                              |
+
+### Diğer Önemli Özel / Ayrılmış IPv4 Blokları
+- **Loopback (`127.0.0.0/8`, yaygın olarak `127.0.0.1`):** Cihazın kendi ağ yığınına (localhost) gönderdiği trafik içindir.
+- **Link-Local / APIPA (`169.254.0.0/16`):** DHCP sunucusundan adres alınamadığında yerel bağlantı için kullanılan adrestir.
+- **CGNAT Shared Space (`100.64.0.0/10`):** Taşıyıcı düzeyinde NAT (Carrier-Grade NAT) için ayrılmış bloktur.
+
+Özel ağların internete çıkabilmesi için ağ geçidinde **NAT (Network Address Translation)** kullanılır.
+
+---
+
+## Protokoller
+
+### TCP Protokolü
+**Transmission Control Protocol (TCP)**; bağlantı yönelimli, güvenilir ve sıralı veri iletimi sağlayan aktarım katmanı protokolüdür.
+
+- **Üçlü El Sıkışma (3-Way Handshake):** `SYN` → `SYN-ACK` → `ACK` ile bağlantı kurar.
+- **Güvenilirlik:** Paket kayıplarını sıra numaraları ve `ACK` onaylarıyla tespit eder, kayıp paketleri yeniden gönderir.
+- **Akış ve Tıkanıklık Kontrolü:** Alıcıyı ve ağı boğmamak için pencereleme (windowing) ve tıkanıklık kontrol algoritmaları kullanır.
+- **Kullanım Alanları:** HTTP/HTTPS, SSH, FTP, SMTP, veritabanı bağlantıları.
+
+### UDP Protokolü
+**User Datagram Protocol (UDP)**; bağlantısız, düşük gecikmeli ve teslim garantisi vermeyen aktarım katmanı protokolüdür.
+
+- **Hafif Başlık:** El sıkışma, yeniden gönderim ve sıra takibi yükü olmadığı için gecikmesi düşüktür.
+- **Kullanım Alanları:** DNS, DHCP, NTP, VoIP, canlı yayın ve çevrimiçi oyunlar.
+
+### ICMP Protokolü
+**Internet Control Message Protocol (ICMP)**; ağ katmanında hata bildirimleri ve durum/tanılama mesajları üretmek için kullanılır.
+
+- **Tipik Mesajlar:** `Echo Request` / `Echo Reply` (`ping`), `Destination Unreachable`, `Time Exceeded` (`traceroute` sırasında TTL dolduğunda).
+- **Not:** Güvenlik duvarlarında ICMP paketlerinin tamamen engellenmesi, yol MTU keşfi ve ağ arıza tespitini zorlaştırabilir.
+
+---
+
+## Port Numaraları
+Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan uygulamaları ayırt eder:
+
+- **Well-Known Ports (0–1023):** Standart sistem ve ağ servisleri (Linux’ta genellikle ayrıcalıklı/root portlar):
+  - `22` — SSH
+  - `53` — DNS (TCP/UDP)
+  - `80` — HTTP
+  - `443` — HTTPS
+- **Registered Ports (1024–49151):** Uygulamalar ve servisler için kayıtlı portlar (örneğin `3306` MySQL, `5432` PostgreSQL, `6379` Redis).
+- **Dynamic / Ephemeral Ports (49152–65535):** İstemcilerin giden bağlantılarda geçici kaynak port olarak kullandığı aralık.
+
+---
+
+## Ağ Arayüzleri
+Linux’ta fiziksel ve sanal ağ arabirimleri (örneğin `eth0`, `ens33`, `enp0s3`, `lo`) çekirdek tarafından yönetilir.
+
+### `ethtool`
+Ağ kartı (NIC) sürücü ve donanım seviyesindeki ayarları görüntülemek ve değiştirmek için kullanılır (çoğu dağıtımda `ethtool` paketi ile gelir):
+
+```bash
+# Bağlantı durumu, hız ve dupleks bilgisini görüntüleme
+ethtool eth0
+
+# Sürücü ve donanım bilgisi
+ethtool -i eth0
+
+# Arayüz istatistikleri
+ethtool -S eth0
+
+# Hız ve dupleks ayarını manuel belirleme (örnek)
+sudo ethtool -s eth0 speed 1000 duplex full autoneg off
+```
+
 ---
 
 <a id="ip"></a>
