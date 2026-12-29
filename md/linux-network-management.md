@@ -24,7 +24,7 @@
 Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
 
 ## Adresleme
-Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 / IPv6 adresi)** ve **Katman 4 (TCP / UDP portu)** üzerinden gerçekleşir.
+Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit) / IPv6 (128 bit) adresi)** ve **Katman 4 (TCP / UDP portu)** üzerinden gerçekleşir.
 
 - **MAC Adresi:** Ağ arayüz kartına (NIC) özgü 48 bitlik fiziksel adrestir (örneğin `00:1a:2b:3c:4d:5e`). Aynı yayın etki alanında (LAN) cihazlar arası çerçeve iletimi için kullanılır; ARP (Address Resolution Protocol) ile IP adresleriyle eşleştirilir.
 - **IPv4 Adresi:** 32 bitlik adreslerdir; dört oktet halinde ondalık yazılır (örneğin `192.168.1.10`) ve **CIDR** / **Alt Ağ Maskesi** (örneğin `/24` veya `255.255.255.0`) ile ağ ve ana bilgisayar (host) kısımlarına ayrılır.
