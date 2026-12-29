@@ -85,12 +85,39 @@ varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. T
 ### ICMP Protokolü
 **Internet Control Message Protocol (ICMP)**; ağ katmanında hata bildirimleri ve durum/tanılama mesajları üretmek için kullanılır.
 
-- **Tipik Mesajlar:** `Echo Request` / `Echo Reply` (`ping`), `Destination Unreachable`, `Time Exceeded` (`traceroute` sırasında TTL dolduğunda).
+- **Tipik Mesajlar:** `Echo Request` / `Echo Reply` (`ping`), `Destination Unreachable`, `Time Exceeded` (`traceroute` sırasında TTL dolduğunda)
 - **Not:** Güvenlik duvarlarında ICMP paketlerinin tamamen engellenmesi, yol MTU keşfi ve ağ arıza tespitini zorlaştırabilir.
 
 ---
 
 ## Port Numaraları
+
+Aynı hedefte birden fazla servis çalıştırmak için port numarası kullanılır. IP adresi bir bilgisayarı adreslerken, port numarası o
+bilgisayardaki çalışan servisi adresler. IP adresi bir binanın kapı numarası ise, port numarası kaçıncı kat olduğunu veya daireyi
+gösterir. Böylece aynı hedefte birden fazla servis varsa bunlar birbirinden ayırt edilir. Örneğin aynı bilgisayarda hem mail gönderim (SMTP) hem de web sunma (HTTP) hizmetleri aynı anda bulunabilir. Mail gönderim için örneğin Thunderbird uygulamasını, sunulan
+web
+sayfasını
+görüntülemek için örneğin Chrome uygulaması kullanılır. Her iki
+uygulamada aynı sunucuya bağlanacak. Ancak iki uygulamanın
+konuşma
+dili
+(protokol)
+birbirinden
+farklıdır.
+Thunderbird,
+25
+numaralı porttaki SMTP sunucuya bağlanırken Chrome 80 numaralı
+porttaki web sunucuya bağlanır.
+1024’den küçük port numaraları standarttır ve belli protokollere
+tahsis
+edilmiştir.
+Linux
+altında
+standart
+hizmetlerin
+listesi
+/etc/services dosyasında bulunur.
+
 Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan uygulamaları ayırt eder:
 
 - **Well-Known Ports (0–1023):** Standart sistem ve ağ servisleri (Linux’ta genellikle ayrıcalıklı/root portlar):
