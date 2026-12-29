@@ -3,8 +3,7 @@
 <p/>
 
 
-
-<h1 style="font-size: 2.1rem">Linux Ağ Yönetimi (Network Management)</h1>
+<h1 style="font-size: 2.3rem">Linux Ağ Yönetimi (Network Management)</h1>
 
 
 
@@ -19,6 +18,8 @@
 • [**ip komutu**](#ip)<br/>• [**ping komutu**](#ping)<br/>• [**ip sabitleme**](#static-ip)<br/>• [**ssh komutu**](#ssh)<br/>• [**wget komutu**](#wget)<br/>• [**DNS**](#dns)<br/>• 
 
 ---
+
+# Ağ Yönetimi
 
 Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
 
