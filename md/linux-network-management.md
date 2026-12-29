@@ -60,24 +60,27 @@ varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. T
 ### TCP Protokolü
 **Transmission Control Protocol (TCP)**; bağlantı yönelimli, güvenilir ve sıralı veri iletimi sağlayan aktarım katmanı protokolüdür.
 
-- **Üçlü El Sıkışma (3-Way Handshake):** `SYN` → `SYN-ACK` → `ACK` ile bağlantı kurar.
-- **Güvenilirlik:** Paket kayıplarını sıra numaraları ve `ACK` onaylarıyla tespit eder, kayıp paketleri yeniden gönderir.
-- **Akış ve Tıkanıklık Kontrolü:** Alıcıyı ve ağı boğmamak için pencereleme (windowing) ve tıkanıklık kontrol algoritmaları kullanır.
+- **Üçlü El Sıkışma (3-Way Handshake):** `SYN` → `SYN-ACK` → `ACK` ile bağlantı kurar
+- **Güvenilirlik:** Paket kayıplarını sıra numaraları ve `ACK` onaylarıyla tespit eder, kayıp paketleri yeniden gönderir
+- **Akış ve Tıkanıklık Kontrolü:** Alıcıyı ve ağı boğmamak için pencereleme (windowing) ve tıkanıklık kontrol algoritmaları kullanır
 - Bağlantı noktaları arasında veri iletişimini sağlaması
 - Güvenli veri iletimine olanak tanıması
 - Bağlantıda olan iki bilgisayar arasında akış kontrolü sağlaması
 - Çoklama (Multiplexing) yöntemi ile birden fazla bağlantıya izin vermesi
 - Sadece bağlantı kurulduktan sonra veri iletimi sağlaması
 - Gönderilen mesaj parçaları için öncelik ve güvenlik tanımlaması yapılabilmesi
-- **Kullanım Alanları:** HTTP/HTTPS, SSH, FTP, SMTP, veritabanı bağlantıları.
+- **Kullanım Alanları:** HTTP/HTTPS, SSH, FTP, SMTP, veritabanı bağlantıları
 
 ### UDP Protokolü
 **User Datagram Protocol (UDP)**; bağlantısız, düşük gecikmeli ve teslim garantisi vermeyen aktarım katmanı protokolüdür.
 
-- **Hafif Başlık:** El sıkışma, yeniden gönderim ve sıra takibi yükü olmadığı için gecikmesi düşüktür.
-- UDP protokolü, TCP protokolünden daha hızlı ve daha kolaydır. Buna karşın sağlamlık, güvenilirlik gibi kriterler göz önüne
-  alındığı zaman TCP protokolüne nazaran çok fazla dezavantajı vardır.
-- **Kullanım Alanları:** DNS, DHCP, NTP, VoIP, canlı yayın ve çevrimiçi oyunlar.
+- **Hafif Başlık:** El sıkışma, yeniden gönderim ve sıra takibi yükü olmadığı için gecikmesi düşüktür
+- UDP protokolü datagram tabanlıdır. Bu nedenle bağlantının açılması, kapatılması gibi operasyonlara gerek yoktur
+- UDP toplu yayın (broadcast) – grup yayın (multicast) mesajları için son derece kullanışlıdır
+- Datagramların hedeflerine varmaları farklı olarak yönlendirilmeleri sebebi değişik zamanlarda olabilir. Bu nedenle UDP protokolü kullanılarak gönderilen verilerin aynı sıra ile hedeflerine ulaşması mümkün olmayabilir
+- UDP protokolü içerisinde sadece isteğe bağlı olarak hata kontrol mekanizması yürütülür
+- UDP protokolü, TCP protokolünden daha hızlı ve daha kolaydır. Buna karşın sağlamlık, güvenilirlik gibi kriterler göz önüne alındığı zaman TCP protokolüne nazaran çok fazla dezavantajı vardır
+- **Kullanım Alanları:** DNS, DHCP, NTP, VoIP, canlı yayın ve çevrimiçi oyunlar
 
 ### ICMP Protokolü
 **Internet Control Message Protocol (ICMP)**; ağ katmanında hata bildirimleri ve durum/tanılama mesajları üretmek için kullanılır.
