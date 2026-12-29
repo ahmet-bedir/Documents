@@ -1,9 +1,10 @@
 <p align="center">
-	<img src="../images/network-technology.png" width="400" />
+	<img src="../images/network-technology.png" width="380" />
 <p/>
 
 
-<h1 style="font-size: 2.3rem">Linux Ağ Yönetimi (Network Management)</h1>
+
+<h1 style="font-size: 2.15rem">Linux Ağ Yönetimi (Network Management)</h1>
 
 
 
@@ -52,6 +53,8 @@ Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit
 ---
 
 ## Protokoller
+
+Protokol iki ağ bilgisayarının birbiriyle konuşma dilidir.
 
 ### TCP Protokolü
 **Transmission Control Protocol (TCP)**; bağlantı yönelimli, güvenilir ve sıralı veri iletimi sağlayan aktarım katmanı protokolüdür.
