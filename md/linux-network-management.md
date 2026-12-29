@@ -69,6 +69,8 @@ varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. T
 **User Datagram Protocol (UDP)**; bağlantısız, düşük gecikmeli ve teslim garantisi vermeyen aktarım katmanı protokolüdür.
 
 - **Hafif Başlık:** El sıkışma, yeniden gönderim ve sıra takibi yükü olmadığı için gecikmesi düşüktür.
+- UDP protokolü, TCP protokolünden daha hızlı ve daha kolaydır. Buna karşın sağlamlık, güvenilirlik gibi kriterler göz önüne
+  alındığı zaman TCP protokolüne nazaran çok fazla dezavantajı vardır.
 - **Kullanım Alanları:** DNS, DHCP, NTP, VoIP, canlı yayın ve çevrimiçi oyunlar.
 
 ### ICMP Protokolü
