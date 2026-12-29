@@ -63,6 +63,12 @@ varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. T
 - **Üçlü El Sıkışma (3-Way Handshake):** `SYN` → `SYN-ACK` → `ACK` ile bağlantı kurar.
 - **Güvenilirlik:** Paket kayıplarını sıra numaraları ve `ACK` onaylarıyla tespit eder, kayıp paketleri yeniden gönderir.
 - **Akış ve Tıkanıklık Kontrolü:** Alıcıyı ve ağı boğmamak için pencereleme (windowing) ve tıkanıklık kontrol algoritmaları kullanır.
+- Bağlantı noktaları arasında veri iletişimini sağlaması
+- Güvenli veri iletimine olanak tanıması
+- Bağlantıda olan iki bilgisayar arasında akış kontrolü sağlaması
+- Çoklama (Multiplexing) yöntemi ile birden fazla bağlantıya izin vermesi
+- Sadece bağlantı kurulduktan sonra veri iletimi sağlaması
+- Gönderilen mesaj parçaları için öncelik ve güvenlik tanımlaması yapılabilmesi
 - **Kullanım Alanları:** HTTP/HTTPS, SSH, FTP, SMTP, veritabanı bağlantıları.
 
 ### UDP Protokolü
