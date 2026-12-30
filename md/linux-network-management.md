@@ -136,11 +136,7 @@ Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan
 
 ---
 
-## Ağ Arayüzleri
-
-Linux’ta fiziksel ve sanal ağ arabirimleri (örneğin `eth0`, `ens33`, `enp0s3`, `lo`) çekirdek tarafından yönetilir.
-
-### `ethtool`
+## `ethtool`
 
 Ağ kartı (NIC) sürücü ve donanım seviyesindeki ayarları görüntülemek ve değiştirmek için kullanılır (çoğu dağıtımda `ethtool` paketi ile gelir):
 
@@ -285,7 +281,7 @@ Kapatmış olduğumuz ağ arayüzünü tekrar aktifleştirmek için `up` seçene
 
 > `sudo ip link set eth0 up` komutu ile `eth0` arayüzünü tekrar aktifleştirdik.
 
-Network kartının bilgilerini görmek için:
+Network kartı arayüzünün bilgilerini görmek için:
 
 ```bash
 ethtool -i <network_kartı>
