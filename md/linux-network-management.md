@@ -228,11 +228,11 @@ Sistemimize bağlı bulunan ağ arayüzleri hakkında bilgi almak için `ip a` y
        9112521   16490      0       0       0       0 
 ```
 
-- Çıktıdaki “lo” ifadesi localhost ya da local loopback olarak bilinen ağ arayüzünü temsil ediyor. Bu arayüz, sayesinde mevcut cihazın kendi kendine ağ trafiği oluşturması ve işlemesi mümkün oluyor. Bu sayede örneğin bir websitesi geliştirirken gerçek ağ trafiği olmadan uygulamanın nasıl çalıştığını test edebiliyoruz.
+- Çıktıdaki “`lo`” ifadesi localhost ya da local loopback olarak bilinen ağ arayüzünü temsil ediyor. Bu arayüz, sayesinde mevcut cihazın kendi kendine ağ trafiği oluşturması ve işlemesi mümkün oluyor. Bu sayede örneğin bir websitesi geliştirirken gerçek ağ trafiği olmadan uygulamanın nasıl çalıştığını test edebiliyoruz.
 
-- İkinci ağ arayüzü olan “eth0” ise ethernet bağlantısını (kablo ile bağlantı) temsil eden ağ arayüzüdür.
+- İkinci ağ arayüzü olan “`eth0`” ise ethernet bağlantısını (kablo ile bağlantı) temsil eden ağ arayüzüdür.
 
-- Üçüncü ağ arayüzü Wi-Fi (kablosuz bağlantı) aygıtı “wlan0” olarak görünüyor.
+- Üçüncü ağ arayüzü Wi-Fi (kablosuz bağlantı) aygıtı “`wlan0`” olarak görünüyor.
 
 > 💡 Uyarı: “eth” ve “wlan” ifadeleri arayüz tipini belirtiyorken, bitişik şekilde yazılan sayılar ise kaçıncı ağ arayüzü olduğunu belirtiyor. Örneğin sistemde 3 tane ethernet ağ kartı (network interface card) bağlı olsaydı buradaki çıktılarda “eth0”, “eth1” ve “eth2” şeklinde sırasıyla isimlendirilmiş ethernet arayüzleri görülecekti.
 
@@ -283,9 +283,9 @@ Kapatmış olduğumuz ağ arayüzünü tekrar aktifleştirmek için `up` seçene
        valid_lft forever preferred_lft forever
 ```
 
-> `sudo ip link set eth0 up` komutu sayesinde `eth0` arayüzünü tekrar aktifleştirmiş olduk.
+> `sudo ip link set eth0 up` komutu ile `eth0` arayüzünü tekrar aktifleştirdik.
 
-- Network kartının bilgilerini görmek için:
+Network kartının bilgilerini görmek için:
 
 ```bash
 ethtool -i <network_kartı>
