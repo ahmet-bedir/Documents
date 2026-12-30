@@ -64,7 +64,7 @@ Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit
 
 Protokol iki ağ bilgisayarının birbiriyle konuşma dilidir.TCP/IPkatmanlı bir mimari olup her protokol, gerçek pakete bir takım bilgiler ekleyerek sarmalar ve bir sonraki katmanın protokolüne iletir. Bu şekilde sarılıp sarılıp en son fiziksel katmandan (bu genelde bir ethernet veya fiber kart oluyor) karşı tarafa iletilir. Karşı tarafta en dıştan başlanarak paket açılır. Bir katmanda yönlendirme bilgisi varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. Tüm bunların yanında mesajların doğru gelip gelmediğini kontrol eden hata kontrol mekanizmaları ve bu mekanizmalara ait ilave alanlar vardır.
 
-<img src="../images/osi-tcp-ip-modelcover.webp" widht="30" />
+<img src="../images/osi-tcp-ip-modelcover.webp" height="330" />
 
 ### TCP Protokolü
 
