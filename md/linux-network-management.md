@@ -25,16 +25,21 @@
 Linux ağ yönetimi, sistemin ağ arayüzlerini (network interfaces), IP yapılandırmasını, yönlendirme (routing) ve bağlantı servislerini kontrol etme sürecidir. Hem statik hem dinamik (DHCP) ağ yapılandırmaları desteklenir.
 
 ## Adresleme
+
 Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit) / IPv6 (128 bit) adresi)** ve **Katman 4 (TCP / UDP portu)** üzerinden gerçekleşir.
 
 - **MAC Adresi:** Ağ arayüz kartına (NIC) özgü 48 bitlik fiziksel adrestir (örneğin `00:1a:2b:3c:4d:5e`). Aynı yayın etki alanında (LAN) cihazlar arası çerçeve iletimi için kullanılır; ARP (Address Resolution Protocol) ile IP adresleriyle eşleştirilir.
+
 - **IPv4 Adresi:** 32 bitlik adreslerdir; dört oktet halinde ondalık yazılır (örneğin `192.168.1.10`) ve **CIDR** / **Alt Ağ Maskesi** (örneğin `/24` veya `255.255.255.0`) ile ağ ve ana bilgisayar (host) kısımlarına ayrılır.
+
 - **IPv6 Adresi:** 128 bitlik adreslerdir; sekiz adet 16 bitlik onaltılık (hex) bloktan oluşur (örneğin `2001:db8::1`).
+
 - **Varsayılan Ağ Geçidi (Default Gateway):** Yerel alt ağ dışındaki (örneğin internetteki) ağlara giden paketlerin yönlendirildiği yönlendirici (router) IP adresidir.
 
 ---
 
 ## Özel IP’ler
+
 **RFC 1918** standardına göre genel internette yönlendirilmeyen (non-routable), yerel ağlarda kullanılan özel IPv4 blokları şunlardır:
 
 | CIDR Blok        | IP Aralığı                        | Tipik Kullanım Alanı                                       |
@@ -44,8 +49,11 @@ Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit
 | `192.168.0.0/16` | `192.168.0.0` – `192.168.255.255` | Ev, küçük ofis ve yerel ağlar                              |
 
 ### Diğer Önemli Özel / Ayrılmış IPv4 Blokları
+
 - **Loopback (`127.0.0.0/8`, yaygın olarak `127.0.0.1`):** Cihazın kendi ağ yığınına (localhost) gönderdiği trafik içindir.
+
 - **Link-Local / APIPA (`169.254.0.0/16`):** DHCP sunucusundan adres alınamadığında yerel bağlantı için kullanılan adrestir.
+
 - **CGNAT Shared Space (`100.64.0.0/10`):** Taşıyıcı düzeyinde NAT (Carrier-Grade NAT) için ayrılmış bloktur.
 
 Özel ağların internete çıkabilmesi için ağ geçidinde **NAT (Network Address Translation)** kullanılır.
@@ -54,69 +62,68 @@ Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit
 
 ## Protokoller
 
-Protokol iki ağ bilgisayarının birbiriyle konuşma dilidir.TCP/IPkatmanlı bir mimari olup her protokol, gerçek pakete bir takım bilgiler ekleyerek sarmalar ve bir sonraki katmanın protokolüne iletir. Bu şekilde sarılıp sarılıp en son fiziksel katmandan (bu genelde bir ethernet veya fiber kart oluyor) karşı tarafa iletilir. Karşı tarafta en dıştan başlanarak paket açılır. Bir katmanda yönlendirme bilgisi
-varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. Tüm bunların yanında mesajların doğru gelip gelmediğini kontrol eden hata kontrol mekanizmaları ve bu mekanizmalara ait ilave alanlar vardır.
+Protokol iki ağ bilgisayarının birbiriyle konuşma dilidir.TCP/IPkatmanlı bir mimari olup her protokol, gerçek pakete bir takım bilgiler ekleyerek sarmalar ve bir sonraki katmanın protokolüne iletir. Bu şekilde sarılıp sarılıp en son fiziksel katmandan (bu genelde bir ethernet veya fiber kart oluyor) karşı tarafa iletilir. Karşı tarafta en dıştan başlanarak paket açılır. Bir katmanda yönlendirme bilgisi varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. Tüm bunların yanında mesajların doğru gelip gelmediğini kontrol eden hata kontrol mekanizmaları ve bu mekanizmalara ait ilave alanlar vardır.
+
+![](../images/osi-tcp-ip-modelcover.webp)
 
 ### TCP Protokolü
+
 **Transmission Control Protocol (TCP)**; bağlantı yönelimli, güvenilir ve sıralı veri iletimi sağlayan aktarım katmanı protokolüdür.
 
 - **Üçlü El Sıkışma (3-Way Handshake):** `SYN` → `SYN-ACK` → `ACK` ile bağlantı kurar
+
 - **Güvenilirlik:** Paket kayıplarını sıra numaraları ve `ACK` onaylarıyla tespit eder, kayıp paketleri yeniden gönderir
+
 - **Akış ve Tıkanıklık Kontrolü:** Alıcıyı ve ağı boğmamak için pencereleme (windowing) ve tıkanıklık kontrol algoritmaları kullanır
+
 - Bağlantı noktaları arasında veri iletişimini sağlaması
+
 - Güvenli veri iletimine olanak tanıması
+
 - Bağlantıda olan iki bilgisayar arasında akış kontrolü sağlaması
+
 - Çoklama (Multiplexing) yöntemi ile birden fazla bağlantıya izin vermesi
+
 - Sadece bağlantı kurulduktan sonra veri iletimi sağlaması
+
 - Gönderilen mesaj parçaları için öncelik ve güvenlik tanımlaması yapılabilmesi
+
 - **Kullanım Alanları:** HTTP/HTTPS, SSH, FTP, SMTP, veritabanı bağlantıları
 
 ### UDP Protokolü
+
 **User Datagram Protocol (UDP)**; bağlantısız, düşük gecikmeli ve teslim garantisi vermeyen aktarım katmanı protokolüdür.
 
 - **Hafif Başlık:** El sıkışma, yeniden gönderim ve sıra takibi yükü olmadığı için gecikmesi düşüktür
+
 - UDP protokolü datagram tabanlıdır. Bu nedenle bağlantının açılması, kapatılması gibi operasyonlara gerek yoktur
+
 - UDP toplu yayın (broadcast) – grup yayın (multicast) mesajları için son derece kullanışlıdır
+
 - Datagramların hedeflerine varmaları farklı olarak yönlendirilmeleri sebebi değişik zamanlarda olabilir. Bu nedenle UDP protokolü kullanılarak gönderilen verilerin aynı sıra ile hedeflerine ulaşması mümkün olmayabilir
+
 - UDP protokolü içerisinde sadece isteğe bağlı olarak hata kontrol mekanizması yürütülür
+
 - UDP protokolü, TCP protokolünden daha hızlı ve daha kolaydır. Buna karşın sağlamlık, güvenilirlik gibi kriterler göz önüne alındığı zaman TCP protokolüne nazaran çok fazla dezavantajı vardır
+
 - **Kullanım Alanları:** DNS, DHCP, NTP, VoIP, canlı yayın ve çevrimiçi oyunlar
 
 ### ICMP Protokolü
+
 **Internet Control Message Protocol (ICMP)**; ağ katmanında hata bildirimleri ve durum/tanılama mesajları üretmek için kullanılır.
 
 - **Tipik Mesajlar:** `Echo Request` / `Echo Reply` (`ping`), `Destination Unreachable`, `Time Exceeded` (`traceroute` sırasında TTL dolduğunda)
+
 - **Not:** Güvenlik duvarlarında ICMP paketlerinin tamamen engellenmesi, yol MTU keşfi ve ağ arıza tespitini zorlaştırabilir.
 
 ---
 
 ## Port Numaraları
 
-Aynı hedefte birden fazla servis çalıştırmak için port numarası kullanılır. IP adresi bir bilgisayarı adreslerken, port numarası o
-bilgisayardaki çalışan servisi adresler. IP adresi bir binanın kapı numarası ise, port numarası kaçıncı kat olduğunu veya daireyi
-gösterir. Böylece aynı hedefte birden fazla servis varsa bunlar birbirinden ayırt edilir. Örneğin aynı bilgisayarda hem mail gönderim (SMTP) hem de web sunma (HTTP) hizmetleri aynı anda bulunabilir. Mail gönderim için örneğin Thunderbird uygulamasını, sunulan
-web
-sayfasını
-görüntülemek için örneğin Chrome uygulaması kullanılır. Her iki
-uygulamada aynı sunucuya bağlanacak. Ancak iki uygulamanın
-konuşma
-dili
-(protokol)
-birbirinden
-farklıdır.
-Thunderbird,
-25
-numaralı porttaki SMTP sunucuya bağlanırken Chrome 80 numaralı
-porttaki web sunucuya bağlanır.
-1024’den küçük port numaraları standarttır ve belli protokollere
-tahsis
-edilmiştir.
-Linux
-altında
-standart
-hizmetlerin
-listesi
-/etc/services dosyasında bulunur.
+Aynı hedefte birden fazla servis çalıştırmak için port numarası kullanılır. IP adresi bir bilgisayarı adreslerken, port numarası o bilgisayardaki çalışan servisi adresler. IP adresi bir binanın kapı numarası ise, port numarası kaçıncı kat olduğunu veya daireyi gösterir. Böylece aynı hedefte birden fazla servis varsa bunlar birbirinden ayırt edilir. Örneğin aynı bilgisayarda hem mail gönderim (SMTP) hem de web sunma (HTTP) hizmetleri aynı anda bulunabilir. Mail gönderim için örneğin Thunderbird uygulamasını, sunulan web sayfasını görüntülemek için örneğin Chrome uygulaması kullanılır. Her iki uygulamada aynı sunucuya bağlanacak. Ancak iki uygulamanın konuşma
+dili (protokol) birbirinden farklıdır. Thunderbird,
+25 numaralı porttaki SMTP sunucuya bağlanırken Chrome 80 numaralı porttaki web sunucuya bağlanır. 1024’den küçük port numaraları standarttır ve belli protokollere
+tahsis edilmiştir. Linux altında standart hizmetlerin listesi `/etc/services` dosyasında bulunur.
 
 Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan uygulamaları ayırt eder:
 
@@ -125,15 +132,19 @@ Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan
   - `53` — DNS (TCP/UDP)
   - `80` — HTTP
   - `443` — HTTPS
+
 - **Registered Ports (1024–49151):** Uygulamalar ve servisler için kayıtlı portlar (örneğin `3306` MySQL, `5432` PostgreSQL, `6379` Redis).
+
 - **Dynamic / Ephemeral Ports (49152–65535):** İstemcilerin giden bağlantılarda geçici kaynak port olarak kullandığı aralık.
 
 ---
 
 ## Ağ Arayüzleri
+
 Linux’ta fiziksel ve sanal ağ arabirimleri (örneğin `eth0`, `ens33`, `enp0s3`, `lo`) çekirdek tarafından yönetilir.
 
 ### `ethtool`
+
 Ağ kartı (NIC) sürücü ve donanım seviyesindeki ayarları görüntülemek ve değiştirmek için kullanılır (çoğu dağıtımda `ethtool` paketi ile gelir):
 
 ```bash
@@ -186,7 +197,7 @@ Sistemimize bağlı bulunan ağ arayüzleri hakkında bilgi almak için `ip a` y
        valid_lft forever preferred_lft forever
 ```
 
-Eğer ağ arayüzleri tarafından gerçekleştirilen paket transferleri hakkında bilgi edinmek istersek `-s` seçeneğini ekleyebiliriz.
+> Eğer ağ arayüzleri tarafından gerçekleştirilen paket transferleri hakkında bilgi edinmek istersek `-s` seçeneğini ekleyebiliriz.
 
 ```bash
 ┌──(ahmet㉿kali)-[~]
@@ -220,17 +231,17 @@ Eğer ağ arayüzleri tarafından gerçekleştirilen paket transferleri hakkınd
        9112521   16490      0       0       0       0 
 ```
 
-Buradaki çıktılarda yer alan “lo” ifadesi localhost ya da local loopback olarak bilinen ağ arayüzünü temsil ediyor. Bu arayüz, sayesinde mevcut cihazın kendi kendine ağ trafiği oluşturması ve işlemesi mümkün oluyor. Bu sayede örneğin bir websitesi geliştirirken gerçek ağ trafiği olmadan uygulamanın nasıl çalıştığını test edebiliyoruz.
+- Çıktıdaki “lo” ifadesi localhost ya da local loopback olarak bilinen ağ arayüzünü temsil ediyor. Bu arayüz, sayesinde mevcut cihazın kendi kendine ağ trafiği oluşturması ve işlemesi mümkün oluyor. Bu sayede örneğin bir websitesi geliştirirken gerçek ağ trafiği olmadan uygulamanın nasıl çalıştığını test edebiliyoruz.
 
-İkinci ağ arayüzü olan “eth0” ise ethernet bağlantısını (kablo ile bağlantı) temsil eden ağ arayüzüdür.
+- İkinci ağ arayüzü olan “eth0” ise ethernet bağlantısını (kablo ile bağlantı) temsil eden ağ arayüzüdür.
 
-Üçüncü ağ arayüzü Wi-Fi (kablosuz bağlantı) aygıtı “wlan0” olarak görünüyor.
+- Üçüncü ağ arayüzü Wi-Fi (kablosuz bağlantı) aygıtı “wlan0” olarak görünüyor.
 
-💡 Uyarı: “eth” ve “wlan” ifadeleri arayüz tipini belirtiyorken, bitişik şekilde yazılan sayılar ise kaçıncı ağ arayüzü olduğunu belirtiyor. Örneğin benim sistemimde 3 tane ethernet ağ kartı(network interface card) bağlı olsaydı buradaki çıktılarda “eth0”, “eth1” ve “eth2” şeklinde sırasıyla isimlendirilmiş ethernet arayüzlerini görecektik.
+> 💡 Uyarı: “eth” ve “wlan” ifadeleri arayüz tipini belirtiyorken, bitişik şekilde yazılan sayılar ise kaçıncı ağ arayüzü olduğunu belirtiyor. Örneğin sistemde 3 tane ethernet ağ kartı (network interface card) bağlı olsaydı buradaki çıktılarda “eth0”, “eth1” ve “eth2” şeklinde sırasıyla isimlendirilmiş ethernet arayüzleri görülecekti.
 
 ### Ağ Arayüzlerini Açıp Kapatmak | `UP` `DOWN`
 
-Üzerinde işlem yapmak istediğimiz arayüzü `ip link set` komutundan sonra yazıp, yapmak istediğimiz işlemi belirtiriz.
+Üzerinde işlem yapmak istediğimiz arayüzü `ip link set` komutundan sonra yazıp, yapmak istediğimiz işlem belirtilir.
 
 Ethernet arayüzünü kapatmak için:
 
@@ -251,9 +262,9 @@ Ethernet arayüzünü kapatmak için:
     link/ether 08:00:27:95:bd:54 brd ff:ff:ff:ff:ff:ff
 ````
 
-Gördüğünüz gibi ethernet bağlantısını temsil eden **eth0** arayüzünün **state** yani durumu **DOWN** olarak gözüküyor.
+> Görüldüğü gibi ethernet bağlantısını temsil eden **eth0** arayüzünün **state** yani durumu **DOWN** olarak gözüküyor.
 
-Şimdi kapatmış olduğumuz ağ arayüzünü tekrar aktifleştirmek üzere bu kez `up` seçeneğini kullanalım.
+Kapatmış olduğumuz ağ arayüzünü tekrar aktifleştirmek için `up` seçeneği kullanılır.
 
 ```bash
 ┌──(ahmet㉿kali)-[~]
@@ -275,8 +286,7 @@ Gördüğünüz gibi ethernet bağlantısını temsil eden **eth0** arayüzünü
        valid_lft forever preferred_lft forever
 ```
 
-Bakın `sudo ip link set eth0 up` komutu sayesinde `eth0` arayüzünü tekrar aktifleştirmiş olduk.
-
+> `sudo ip link set eth0 up` komutu sayesinde `eth0` arayüzünü tekrar aktifleştirmiş olduk.
 
 - Network kartının bilgilerini görmek için:
 
@@ -286,9 +296,7 @@ ethtool -i <network_kartı>
 
 ➜ Network kartının daha detaylı bilgisini almak için `ethtool -S <network_kartı>` komutu kullanılır.
 
-DNS ayarlarının olduğu dosya `/etc/resolv.conf` konumundadır.
-
-Ağda bulunan tüm aygıtları görmek için`netdiscover` komutu kullanılır.
+Ağda bulunan tüm aygıtları görmek için `netdiscover` komutu kullanılır.
 
 ### Yönlendirici Adresi | `route`
 

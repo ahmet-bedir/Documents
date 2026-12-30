@@ -1405,25 +1405,25 @@ Konsola girilen komutların davranışlarını **girdi/çıktı akışlarını (
 $ echo Selam Linux > dosya.txt
 ```
 
-Bu komutu çalıştırdığınız dizine gidin ve orada `dosya.txt` adında bir dosya oluşacaktır. Dosyayı açtığınızda içinde "*Selam Linux*" yazısını göreceksiniz. Bu komutu incelediğimizde:
+Bu komutu çalıştırdığınız dizinde `dosya.txt` adında bir dosya oluşacaktır. Dosyayı açtığınızda içinde "*Selam Linux*" yazısını göreceksiniz. Bu komutu incelediğimizde:
 
-**echo Komutu**
+**echo komutu**
 
 ```bash
 $ echo Selam Linux
 ```
 
-Bu komutun "*Selam Linux*" yazısını ekrana yazdırdırır. İşlemler, giriş almak ve çıktı döndürmek için **girdi/çıktı akışları (I/O)** kullanır. Varsayılan olarak, `echo` komutu klavyeden **standart girdi (stdin)** alır ve **standart çıktı (stdout)** olarak ekrana yazdırır. Bu nedenle, `echo Selam Linux` yazdığınızda ekranda "*Selam Linux*" görürsünüz.
+Bu komut "*Selam Linux*" yazısını ekrana yazdırdırır. İşlemler, giriş almak ve çıktı döndürmek için **girdi/çıktı akışları (I/O)** kullanır. Varsayılan olarak, `echo` komutu klavyeden **standart girdi (stdin)** alır ve **standart çıktı (stdout)** olarak ekrana yazdırır. Bu nedenle, `echo Selam Linux` yazdığınızda ekranda "*Selam Linux*" görürsünüz.
 
 **Yönlendirme Operatörü**
 
 Ancak I/O yönlendirme, bize daha fazla esneklik sağlayarak bu varsayılan davranışı değiştirmemize izin verir.
 
-`>` sembolü, standart çıktının nereye gideceğini değiştirmemizi sağlayan bir **yönlendirme operatörüdür**. `echo Selam Linux` komutunun çıktısını varsayılan olarak ekrana yazdırmak yerine, bir dosyaya göndermemizi sağlar. Dosya zaten yoksa, bizim için oluşturur. Ancak, dosya zaten varsa, üzerine yazar (kullandığınız shell'e bağlı olarak bunu önlemek için bir shell işareti ekleyebilirsiniz).
+`>` sembolü, standart çıktının nereye gideceğini değiştirmemizi sağlayan bir **yönlendirme operatörüdür**. `echo Selam Linux` komutunun çıktısını varsayılan olarak ekrana yazdırmak yerine, bir dosyaya göndermemizi sağlar. Dosya zaten yoksa, oluşturur. Ancak, dosya zaten varsa, üzerine yazar (kullandığınız shell'e bağlı olarak bunu önlemek için bir shell işareti ekleyebilirsiniz).
 
 **Dosyaya Ekleme**
 
-Veriyi `dosya.txt` dosyasının üzerine yazmak istemezsek `>>` operatörü kullanılır.
+Veriyi `dosya.txt` dosyasının üzerine yazmak yerine dosyaya içerisindeki veriye ekleme yapmak  istersek `>>` operatörü kullanılır.
 
 ```bash
 $ echo Selam Linux >> dosya.txt
