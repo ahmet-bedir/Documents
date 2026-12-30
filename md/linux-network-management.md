@@ -64,7 +64,7 @@ Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit
 
 Protokol iki ağ bilgisayarının birbiriyle konuşma dilidir.TCP/IPkatmanlı bir mimari olup her protokol, gerçek pakete bir takım bilgiler ekleyerek sarmalar ve bir sonraki katmanın protokolüne iletir. Bu şekilde sarılıp sarılıp en son fiziksel katmandan (bu genelde bir ethernet veya fiber kart oluyor) karşı tarafa iletilir. Karşı tarafta en dıştan başlanarak paket açılır. Bir katmanda yönlendirme bilgisi varken, diğer katmanda hangi hizmetin (portun) hedeflendiği bilgisi bulunur. Tüm bunların yanında mesajların doğru gelip gelmediğini kontrol eden hata kontrol mekanizmaları ve bu mekanizmalara ait ilave alanlar vardır.
 
-![](../images/osi-tcp-ip-modelcover.webp)
+<img src="../images/osi-tcp-ip-modelcover.webp" widht="30" />
 
 ### TCP Protokolü
 
@@ -120,10 +120,7 @@ Protokol iki ağ bilgisayarının birbiriyle konuşma dilidir.TCP/IPkatmanlı bi
 
 ## Port Numaraları
 
-Aynı hedefte birden fazla servis çalıştırmak için port numarası kullanılır. IP adresi bir bilgisayarı adreslerken, port numarası o bilgisayardaki çalışan servisi adresler. IP adresi bir binanın kapı numarası ise, port numarası kaçıncı kat olduğunu veya daireyi gösterir. Böylece aynı hedefte birden fazla servis varsa bunlar birbirinden ayırt edilir. Örneğin aynı bilgisayarda hem mail gönderim (SMTP) hem de web sunma (HTTP) hizmetleri aynı anda bulunabilir. Mail gönderim için örneğin Thunderbird uygulamasını, sunulan web sayfasını görüntülemek için örneğin Chrome uygulaması kullanılır. Her iki uygulamada aynı sunucuya bağlanacak. Ancak iki uygulamanın konuşma
-dili (protokol) birbirinden farklıdır. Thunderbird,
-25 numaralı porttaki SMTP sunucuya bağlanırken Chrome 80 numaralı porttaki web sunucuya bağlanır. 1024’den küçük port numaraları standarttır ve belli protokollere
-tahsis edilmiştir. Linux altında standart hizmetlerin listesi `/etc/services` dosyasında bulunur.
+Aynı hedefte birden fazla servis çalıştırmak için port numarası kullanılır. IP adresi bir bilgisayarı adreslerken, port numarası o bilgisayardaki çalışan servisi adresler. IP adresi bir binanın kapı numarası ise, port numarası kaçıncı kat olduğunu veya daireyi gösterir. Böylece aynı hedefte birden fazla servis varsa bunlar birbirinden ayırt edilir. Örneğin aynı bilgisayarda hem mail gönderim (SMTP) hem de web sunma (HTTP) hizmetleri aynı anda bulunabilir. Mail gönderim için örneğin Thunderbird uygulamasını, sunulan web sayfasını görüntülemek için örneğin Chrome uygulaması kullanılır. Her iki uygulamada aynı sunucuya bağlanacak. Ancak iki uygulamanın konuşma dili (protokol) birbirinden farklıdır. Thunderbird, 25 numaralı porttaki SMTP sunucuya bağlanırken Chrome 80 numaralı porttaki web sunucuya bağlanır. 1024’den küçük port numaraları standarttır ve belli protokollere tahsis edilmiştir. Linux altında standart hizmetlerin listesi `/etc/services` dosyasında bulunur.
 
 Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan uygulamaları ayırt eder:
 
