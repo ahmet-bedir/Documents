@@ -56,7 +56,7 @@ Linux ağlarında iletişim; **Katman 2 (MAC adresi)**, **Katman 3 (IPv4 (32 bit
 
 - **CGNAT Shared Space (`100.64.0.0/10`):** Taşıyıcı düzeyinde NAT (Carrier-Grade NAT) için ayrılmış bloktur.
 
-Özel ağların internete çıkabilmesi için ağ geçidinde **NAT (Network Address Translation)** kullanılır.
+> Özel ağların internete çıkabilmesi için ağ geçidinde **NAT (Network Address Translation)** kullanılır.
 
 ---
 
