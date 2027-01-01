@@ -300,7 +300,61 @@ ethtool -i <network_kartı>
 
 ➜ Network kartının daha detaylı bilgisini almak için `ethtool -S <network_kartı>` komutu kullanılır.
 
-Ağda bulunan tüm aygıtları görmek için `netdiscover` komutu kullanılır.
+> Ağda bulunan tüm aygıtları görmek için `netdiscover` komutu kullanılır.
+
+Linux'ta `ip` komutuyla manuel (statik) IP ataması yapabilirsin.
+
+### **1. IP adresi atama**
+
+Örneğin `enp2s0` ağ arayüzüne IP atayalım:
+
+```
+sudo ip addr add 192.168.1.100/24 dev enp2s0
+```
+
+### **2. Default Gateway atama**
+
+```
+sudo ip route add default via 192.168.1.1
+```
+
+### **3. DNS sunucusu ayarlama**
+
+`ip` komutu DNS ayarlamaz. DNS için NetworkManager veya `systemd-resolved` kullanılabilir.
+
+### **4. IP adresini değiştirme**
+
+Önce eski IP'yi kaldır:
+
+```
+sudo ip addr del 192.168.1.100/24 dev enp2s0
+```
+
+Ardından yeni IP ata.
+
+### **5. Yapılandırmayı kontrol et**
+
+```
+ip addr
+ip route
+```
+
+
+
+Önemli
+
+ Bu yöntemle yapılan IP ve route değişiklikleri geçicidir. Bilgisayar yeniden başladığında veya ağ bağlantısı yeniden yapılandırıldığında kaybolabilir.
+
+
+
+### **Örnek yapılandırma**
+
+| Parametre | Değer         |
+| --------- | ------------- |
+| IP        | 192.168.1.100 |
+| Netmask   | 255.255.255.0 |
+| Gateway   | 192.168.1.1   |
+| DNS       | 1.1.1.1       |
 
 ### Yönlendirici Adresi | `route`
 
