@@ -140,12 +140,12 @@ Port numaraları **0–65535** aralığındadır ve TCP/UDP üzerinde çalışan
 
 Linux altında ağ arayüzleri /dev altında sanal bir aygıt olarak yönetilir. Fiziksel erişim türüne göre arayüzler farklı isimlerle çağrılır:
 
-- lo: loopback
-- - eth: Ethernet kartları
-  -slip: Seri port modemler
-  -ppp: Noktadan noktaya
-  -isdn: ISDN hat
-  - fddi: Fiber hat
+- `lo`: loopback
+- `eth`: Ethernet kartları
+- `slip`: Seri port modemler
+- `ppp`: Noktadan noktaya
+- `isdn`: ISDN hat
+- `fddi`: Fiber hat
 
 ## `ethtool`
 
