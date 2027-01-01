@@ -252,7 +252,7 @@ Bilgisayarlar ağ iletişiminde IP adreslerini kullanır. DNS sayesinde web site
 
 ## **5. Bir bilgisayarın ağ yapılandırması**
 
-
+<img src="../images/network-topology.png" width="610" />
 
 Bir bilgisayarın örnek ağ ayarları:
 
