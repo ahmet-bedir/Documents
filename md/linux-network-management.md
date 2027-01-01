@@ -171,6 +171,136 @@ sudo ethtool -s eth0 speed 1000 duplex full autoneg off
 
 Linux sistemlerde ağ yapılandırması ve yönlendirme yönetimi `iproute2` paketindeki `ip` komutu ile yapılır.
 
+Bir bilgisayarın yerel ağa (LAN) katılması ve diğer bilgisayarlarla veya internetle veri alışverişi yapabilmesi için bazı temel ağ yapılandırmalarına ihtiyacı vardır.
+
+Bunların başında **IP Address, Netmask, Default Gateway ve DNS** gelir.
+
+## **1. IP Address (IP Adresi)**
+
+IP adresi, ağ üzerindeki bilgisayarın kimliğidir. Bilgisayarların birbirlerini tanımasını ve veri paketlerini doğru hedefe göndermesini sağlar.
+
+Örnek:
+
+```
+192.168.1.100
+```
+
+Aynı yerel ağdaki bilgisayarların IP adresleri birbirinden farklı olmalıdır.
+
+Örnek:
+
+- Bilgisayar A: `192.168.1.100`
+- Bilgisayar B: `192.168.1.101`
+- Bilgisayar C: `192.168.1.102`
+
+## **2. Netmask (Subnet Mask / Ağ Maskesi)**
+
+Netmask, IP adresinin hangi bölümünün ağ adresini, hangi bölümünün cihaz adresini belirttiğini gösterir.
+
+Örnek:
+
+```
+IP Address : 192.168.1.100
+Netmask    : 255.255.255.0
+CIDR       : /24
+```
+
+Bu yapılandırmada:
+
+- Ağ adresi: `192.168.1.0`
+- Kullanılabilir cihaz adresleri: `192.168.1.1 – 192.168.1.254`
+- Broadcast adresi: `192.168.1.255`
+
+Netmask sayesinde bilgisayar, hedef IP adresinin kendi yerel ağında olup olmadığını belirler.
+
+## **3. Default Gateway (Varsayılan Ağ Geçidi)**
+
+Default Gateway, bilgisayarın kendi yerel ağı dışındaki ağlara ulaşmak için kullandığı yönlendiricidir (Router).
+
+Örnek:
+
+```
+Default Gateway : 192.168.1.1
+```
+
+Örneğin bilgisayarın `192.168.1.100` IP adresine sahip olduğunu düşünelim.
+
+- `192.168.1.101` adresine veri göndermek isterse doğrudan yerel ağ üzerinden iletişim kurar.
+- `8.8.8.8` adresine veri göndermek isterse paketi Default Gateway'e gönderir.
+
+Yani Gateway, diğer ağlara çıkış kapısıdır.
+
+## **4. DNS (Domain Name System)**
+
+DNS, alan adlarını IP adreslerine dönüştüren sistemdir.
+
+Örneğin:
+
+```
+www.google.com  →  142.250.x.x
+```
+
+Bilgisayarlar ağ iletişiminde IP adreslerini kullanır. DNS sayesinde web sitelerine IP adreslerini ezberlemeden alan adlarıyla erişebiliriz.
+
+Örnek DNS sunucuları:
+
+| DNS sağlayıcısı | Birincil DNS | İkincil DNS     |
+| --------------- | ------------ | --------------- |
+| Google          | 8.8.8.8      | 8.8.4.4         |
+| Cloudflare      | 1.1.1.1      | 1.0.0.1         |
+| Quad9           | 9.9.9.9      | 149.112.112.112 |
+
+## **5. Bir bilgisayarın ağ yapılandırması**
+
+
+
+Bir bilgisayarın örnek ağ ayarları:
+
+| Parametre       | Değer         |
+| --------------- | ------------- |
+| IP Address      | 192.168.1.100 |
+| Netmask         | 255.255.255.0 |
+| Network         | 192.168.1.0   |
+| Broadcast       | 192.168.1.255 |
+| Default Gateway | 192.168.1.1   |
+| Primary DNS     | 1.1.1.1       |
+| Secondary DNS   | 8.8.8.8       |
+
+## **6. Linux üzerinde yapılandırma**
+
+Örneğin Linux'ta `enp2s0` ağ arayüzünü yapılandıralım.
+
+```
+# IP adresi ve netmask
+sudo ip addr add 192.168.1.100/24 dev enp2s0
+
+# Default Gateway
+sudo ip route add default via 192.168.1.1
+
+# Yapılandırmayı görüntüle
+ip addr
+ip route
+```
+
+DNS ayarı ise ayrıca NetworkManager veya systemd-resolved üzerinden yapılır.
+
+## **7. Bu dört bilginin görevleri**
+
+| Parametre | Görevi                               |
+| --------- | ------------------------------------ |
+| IP        | Bilgisayarın ağdaki adresi           |
+| Netmask   | Yerel ağın sınırlarını belirler      |
+| Gateway   | Diğer ağlara ulaşmayı sağlar         |
+| DNS       | Alan adlarını IP adreslerine çevirir |
+
+**Önemli ayrım**
+
+Aynı yerel ağdaki iki bilgisayarın birbiriyle iletişim kurması için IP ve uyumlu Netmask yeterlidir. Default Gateway ve DNS, bu yerel iletişim için zorunlu değildir.
+
+İnternete erişim için uygun bir Gateway ve DNS yapılandırması gerekir. Ayrıca yönlendirme ve internet bağlantısının da çalışıyor olması gerekir.
+
+**Öğrenirken aklında şu mantık kalsın:** IP bilgisayarın adresi, Netmask mahallesi, Gateway mahallenin dışına açılan kapısı, DNS ise isimleri adreslere dönüştüren rehberdir.
+
 <a id="ip"></a>
 
 ## ip komutu
@@ -338,14 +468,6 @@ Ardından yeni IP ata.
 ip addr
 ip route
 ```
-
-
-
-Önemli
-
- Bu yöntemle yapılan IP ve route değişiklikleri geçicidir. Bilgisayar yeniden başladığında veya ağ bağlantısı yeniden yapılandırıldığında kaybolabilir.
-
-
 
 ### **Örnek yapılandırma**
 
