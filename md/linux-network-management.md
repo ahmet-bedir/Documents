@@ -201,7 +201,7 @@ Sistemimize bağlı bulunan ağ arayüzleri hakkında bilgi almak için `ip a` y
        valid_lft forever preferred_lft forever
 ```
 
-> Eğer ağ arayüzleri tarafından gerçekleştirilen paket transferleri hakkında bilgi edinmek istersek `-s` seçeneğini ekleyebiliriz.
+> Eğer ağ arayüzleri tarafından gerçekleştirilen paket transferleri hakkında bilgi edinmek istersek `-s` seçeneğini eklenir.
 
 ```bash
 ┌──(ahmet㉿kali)-[~]
@@ -308,8 +308,7 @@ Sistemin yönlendirme tablosu hakkında bilgi almak için `ip route` komutunu ku
 
 ```bash
 ┌──(ahmet㉿kali)-[~]
-└─$ ip route 
-
+└─$ ip route
 ```
 
 Bu çıktılarda, **eth0** ağ arayüzünün **192.168.1.1** adresini **getway** olarak kullandığını belirtiyor. Ayrıca **192.168.1.0/24** adresinin **ağ adresi** olduğunu, **eth0** arayüzünün ise **192.168.1.11 ip adresine sahip** olduğu belirtiliyor.
