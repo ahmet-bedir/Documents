@@ -301,9 +301,11 @@ Aynı yerel ağdaki iki bilgisayarın birbiriyle iletişim kurması için IP ve 
 
 **Öğrenirken aklında şu mantık kalsın:** IP bilgisayarın adresi, Netmask mahallesi, Gateway mahallenin dışına açılan kapısı, DNS ise isimleri adreslere dönüştüren rehberdir.
 
+---
+
 <a id="ip"></a>
 
-## ip komutu
+## `ip`
 
 🔼 [**Başa Dön**](#basa-don)
 
@@ -468,6 +470,8 @@ Ardından yeni IP ata.
 ip addr
 ip route
 ```
+
+> Not: Bu yöntemle yapılan IP ve route değişiklikleri geçicidir. Bilgisayar yeniden başladığında veya ağ bağlantısı yeniden yapılandırıldığında kaybolabilir.
 
 ### **Örnek yapılandırma**
 
