@@ -482,6 +482,11 @@ ip route
 | Gateway   | 192.168.1.1   |
 | DNS       | 1.1.1.1       |
 
+IP ataması iki yöntemle yapılır
+
+- `ip` komutuyla geçici olarak
+- NetworkManager üzerinden kalıcı olarak
+
 ### Yönlendirici Adresi | `route`
 
 Sistemin yönlendirme tablosu hakkında bilgi almak için `ip route` komutunu kullanılır.
@@ -499,7 +504,7 @@ Yani böylelikle 192.168.1.0/24 ağında 192.168.1.11 ip adresine sahip bir ethe
 
 <a id="ping"><a />
 
-## ping komutu
+## `ping`
 
 🔼 [**Başa Dön**](#basa-don)
 
