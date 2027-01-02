@@ -213,7 +213,7 @@ Bu yapılandırmada:
 - Kullanılabilir cihaz adresleri: `192.168.1.1 – 192.168.1.254`
 - Broadcast adresi: `192.168.1.255`
 
-Subnet mask değerindeki her 255 sayısına karşılık gelen IP adresindeki oktetlerin **ağ kısmını** temsil ettiğini, ağ adresi dışında kalan kısım ise **host kısmını** temsil eder.
+Subnet mask değerindeki her 255 sayısına karşılık gelen IP adresindeki oktetlerin **ağ kısmını**, ağ adresi dışında kalan kısım ise **host kısmını** temsil eder.
 
 > Netmask sayesinde bilgisayar, hedef IP adresinin kendi yerel ağında olup olmadığını belirler.
 
@@ -232,9 +232,9 @@ Default Gateway : 192.168.1.1
 - `192.168.1.101` adresine veri göndermek isterse doğrudan yerel ağ üzerinden iletişim kurar.
 - `8.8.8.8` adresine veri göndermek isterse paketi Default Gateway'e gönderir.
 
-Yani Gateway, diğer ağlara çıkış kapısıdır.
+> Yani Gateway, diğer ağlara çıkış kapısıdır.
 
-## **4. DNS (Domain Name System)**
+**4. DNS (Domain Name System)**
 
 DNS, alan adlarını IP adreslerine dönüştüren sistemdir.
 
@@ -244,7 +244,7 @@ DNS, alan adlarını IP adreslerine dönüştüren sistemdir.
 www.google.com  →  142.250.x.x
 ```
 
-Bilgisayarlar ağ iletişiminde IP adreslerini kullanır. DNS sayesinde web sitelerine IP adreslerini ezberlemeden alan adlarıyla erişebiliriz.
+> Bilgisayarlar ağ iletişiminde IP adreslerini kullanır. DNS sayesinde web sitelerine IP adreslerini ezberlemeden alan adlarıyla erişebiliriz.
 
 Örnek DNS sunucuları:
 
@@ -254,7 +254,7 @@ Bilgisayarlar ağ iletişiminde IP adreslerini kullanır. DNS sayesinde web site
 | Cloudflare      | 1.1.1.1      | 1.0.0.1         |
 | Quad9           | 9.9.9.9      | 149.112.112.112 |
 
-## **5. Bir bilgisayarın ağ yapılandırması**
+**5. Bir bilgisayarın ağ yapılandırması**
 
 <img src="../images/network-topology.png" width="610" />
 
@@ -270,25 +270,7 @@ Bir bilgisayarın örnek ağ ayarları:
 | Primary DNS     | 1.1.1.1       |
 | Secondary DNS   | 8.8.8.8       |
 
-## **6. Linux üzerinde yapılandırma**
-
-Örneğin Linux'ta `enp2s0` ağ arayüzünü yapılandıralım.
-
-```
-# IP adresi ve netmask
-sudo ip addr add 192.168.1.100/24 dev enp2s0
-
-# Default Gateway
-sudo ip route add default via 192.168.1.1
-
-# Yapılandırmayı görüntüle
-ip addr
-ip route
-```
-
-DNS ayarı ise ayrıca NetworkManager veya systemd-resolved üzerinden yapılır.
-
-## **7. Bu dört bilginin görevleri**
+**Bu dört bilginin görevleri**
 
 | Parametre | Görevi                               |
 | --------- | ------------------------------------ |
@@ -297,13 +279,13 @@ DNS ayarı ise ayrıca NetworkManager veya systemd-resolved üzerinden yapılır
 | Gateway   | Diğer ağlara ulaşmayı sağlar         |
 | DNS       | Alan adlarını IP adreslerine çevirir |
 
-**Önemli ayrım**
+**Özet**
 
-Aynı yerel ağdaki iki bilgisayarın birbiriyle iletişim kurması için IP ve uyumlu Netmask yeterlidir. Default Gateway ve DNS, bu yerel iletişim için zorunlu değildir.
+- Aynı yerel ağdaki iki bilgisayarın birbiriyle iletişim kurması için IP ve uyumlu Netmask yeterlidir. Default Gateway ve DNS, bu yerel iletişim için zorunlu değildir.
 
-İnternete erişim için uygun bir Gateway ve DNS yapılandırması gerekir. Ayrıca yönlendirme ve internet bağlantısının da çalışıyor olması gerekir.
+- İnternete erişim için uygun bir Gateway ve DNS yapılandırması gerekir. Ayrıca yönlendirme ve internet bağlantısının da çalışıyor olması gerekir.
 
-**Öğrenirken aklında şu mantık kalsın:** IP bilgisayarın adresi, Netmask mahallesi, Gateway mahallenin dışına açılan kapısı, DNS ise isimleri adreslere dönüştüren rehberdir.
+- IP bilgisayarın adresi, Netmask mahallesi, Gateway mahallenin dışına açılan kapısı, DNS ise isimleri adreslere dönüştüren rehberdir.
 
 ---
 
@@ -426,7 +408,7 @@ Kapatmış olduğumuz ağ arayüzünü tekrar aktifleştirmek için `up` seçene
        valid_lft forever preferred_lft forever
 ```
 
-> `sudo ip link set eth0 up` komutu ile `eth0` arayüzünü tekrar aktifleştirdik.
+> `sudo ip link set eth0 up` komutu ile `eth0` arayüzünü tekrar aktifleştirildi.
 
 Network kartı arayüzünün bilgilerini görmek için:
 
@@ -438,27 +420,12 @@ ethtool -i <network_kartı>
 
 > Ağda bulunan tüm aygıtları görmek için `netdiscover` komutu kullanılır.
 
-Linux'ta `ip` komutuyla manuel (statik) IP ataması yapabilirsin.
+IP ataması iki yöntemle yapılır
 
-### **1. IP adresi atama**
+- `ip` komutuyla geçici olarak
+- NetworkManager üzerinden kalıcı olarak
 
-Örneğin `enp2s0` ağ arayüzüne IP atayalım:
-
-```
-sudo ip addr add 192.168.1.100/24 dev enp2s0
-```
-
-### **2. Default Gateway atama**
-
-```
-sudo ip route add default via 192.168.1.1
-```
-
-### **3. DNS sunucusu ayarlama**
-
-`ip` komutu DNS ayarlamaz. DNS için NetworkManager veya `systemd-resolved` kullanılabilir.
-
-### **4. IP adresini değiştirme**
+Linux'ta `ip` komutuyla manuel (statik) IP ataması yapmak için.
 
 Önce eski IP'yi kaldır:
 
@@ -468,16 +435,34 @@ sudo ip addr del 192.168.1.100/24 dev enp2s0
 
 Ardından yeni IP ata.
 
-### **5. Yapılandırmayı kontrol et**
+**1. IP adresi atama**
 
+Örneğin `eth0` ağ arayüzüne IP ve netmask atama:
+
+```bash
+sudo ip addr add 192.168.1.100/24 dev eth0
 ```
+
+**2. Default Gateway atama**
+
+```bash
+sudo ip route add default via 192.168.1.1
+```
+
+**3. DNS sunucusu ayarlama**
+
+`ip` komutu DNS ayarlamaz. DNS için NetworkManager veya `systemd-resolved` kullanılabilir.
+
+**4. Yapılandırmayı görüntüleme**
+
+```bash
 ip addr
 ip route
 ```
 
 > Not: Bu yöntemle yapılan IP ve route değişiklikleri geçicidir. Bilgisayar yeniden başladığında veya ağ bağlantısı yeniden yapılandırıldığında kaybolabilir.
 
-### **Örnek yapılandırma**
+**Örnek yapılandırma**
 
 | Parametre | Değer         |
 | --------- | ------------- |
@@ -485,11 +470,6 @@ ip route
 | Netmask   | 255.255.255.0 |
 | Gateway   | 192.168.1.1   |
 | DNS       | 1.1.1.1       |
-
-IP ataması iki yöntemle yapılır
-
-- `ip` komutuyla geçici olarak
-- NetworkManager üzerinden kalıcı olarak
 
 ### Yönlendirici Adresi | `route`
 
