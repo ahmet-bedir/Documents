@@ -175,7 +175,7 @@ Bir bilgisayarın yerel ağa (LAN) katılması ve diğer bilgisayarlarla veya in
 
 Bunların başında **IP Address, Netmask, Default Gateway ve DNS** gelir.
 
-## **1. IP Address (IP Adresi)**
+**1. IP Address (IP Adresi)**
 
 IP adresi, ağ üzerindeki bilgisayarın kimliğidir. Bilgisayarların birbirlerini tanımasını ve veri paketlerini doğru hedefe göndermesini sağlar.
 
@@ -185,7 +185,7 @@ IP adresi, ağ üzerindeki bilgisayarın kimliğidir. Bilgisayarların birbirler
 192.168.1.100
 ```
 
-Aynı yerel ağdaki bilgisayarların IP adresleri birbirinden farklı olmalıdır.
+> Aynı yerel ağdaki bilgisayarların IP adresleri birbirinden farklı olmalıdır.
 
 Örnek:
 
@@ -193,7 +193,7 @@ Aynı yerel ağdaki bilgisayarların IP adresleri birbirinden farklı olmalıdı
 - Bilgisayar B: `192.168.1.101`
 - Bilgisayar C: `192.168.1.102`
 
-## **2. Netmask (Subnet Mask / Ağ Maskesi)**
+**2. Netmask (Subnet Mask / Ağ Maskesi)**
 
 Netmask, IP adresinin hangi bölümünün ağ adresini, hangi bölümünün cihaz adresini belirttiğini gösterir.
 
@@ -208,12 +208,16 @@ CIDR       : /24
 Bu yapılandırmada:
 
 - Ağ adresi: `192.168.1.0`
+- Network yani ağ adresi kısmı: `192.168.1`
+- Bu ağdaki hostun yani cihazın adresi: `100`
 - Kullanılabilir cihaz adresleri: `192.168.1.1 – 192.168.1.254`
 - Broadcast adresi: `192.168.1.255`
 
-Netmask sayesinde bilgisayar, hedef IP adresinin kendi yerel ağında olup olmadığını belirler.
+Subnet mask değerindeki her 255 sayısına karşılık gelen IP adresindeki oktetlerin **ağ kısmını** temsil ettiğini, ağ adresi dışında kalan kısım ise **host kısmını** temsil eder.
 
-## **3. Default Gateway (Varsayılan Ağ Geçidi)**
+> Netmask sayesinde bilgisayar, hedef IP adresinin kendi yerel ağında olup olmadığını belirler.
+
+**3. Default Gateway (Varsayılan Ağ Geçidi)**
 
 Default Gateway, bilgisayarın kendi yerel ağı dışındaki ağlara ulaşmak için kullandığı yönlendiricidir (Router).
 
